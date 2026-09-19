@@ -1,4 +1,23 @@
 package com.infra.infraissues.models;
 
-public class Floor {
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.io.Serializable;
+
+@Entity
+@Data
+public class Floor implements Serializable {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
+
+    @Column
+    private String name;
+
+    @JoinColumn(name = "building_id", referencedColumnName = "id")
+    @ManyToOne
+    @JsonBackReference
+    private Building building;
 }

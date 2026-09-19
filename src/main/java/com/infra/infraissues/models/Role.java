@@ -1,4 +1,21 @@
 package com.infra.infraissues.models;
 
-public class Role {
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.io.Serializable;
+
+@Entity
+@Data
+public class Role implements Serializable {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
+
+    @Column(unique = true)
+    private String name;
+
+    public Role(String name) {
+        this.name = name;
+    }
 }

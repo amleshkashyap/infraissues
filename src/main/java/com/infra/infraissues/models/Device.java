@@ -1,4 +1,28 @@
 package com.infra.infraissues.models;
 
-public class Device {
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.io.Serializable;
+
+@Entity
+@Data
+public class Device implements Serializable {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(unique = true)
+    private String name;
+
+    @JoinColumn(name = "floor_id", referencedColumnName = "id")
+    @ManyToOne
+    @JsonBackReference
+    private Floor floor;
+
+    @JoinColumn(name = "category_id", referencedColumnName = "id")
+    @ManyToOne
+    @JsonBackReference
+    private Category category;
 }

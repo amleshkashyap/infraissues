@@ -1,4 +1,9 @@
 package com.infra.infraissues.repositories;
 
-public interface FloorRepository {
+import com.infra.infraissues.models.Floor;
+import org.springframework.data.repository.CrudRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface FloorRepository extends CrudRepository<Floor, Integer> {
 }

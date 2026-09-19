@@ -1,4 +1,23 @@
 package com.infra.infraissues.models;
 
-public class IssueStatus {
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.io.Serializable;
+
+@Entity
+@Data
+public class IssueStatus implements Serializable {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @JoinColumn(name = "issue_id", referencedColumnName = "id")
+    @ManyToOne
+    @JsonBackReference
+    private Issue issue;
+
+    @Column
+    private String status;
 }

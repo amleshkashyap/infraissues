@@ -1,4 +1,25 @@
 package com.infra.infraissues.models;
 
-public class Issue {
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.io.Serializable;
+
+@Entity
+@Data
+public class Issue implements Serializable {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @JoinColumn(name = "device_id", referencedColumnName = "id")
+    @ManyToOne
+    @JsonBackReference
+    private Device device;
+
+    @JoinColumn(name = "created_by", referencedColumnName = "id")
+    @ManyToOne
+    @JsonBackReference
+    private User createdBy;
 }
