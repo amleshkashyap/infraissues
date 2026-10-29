@@ -6,6 +6,7 @@ import lombok.Data;
 import java.io.Serializable;
 
 @Entity
+@Table(name = "accounts")
 @Data
 public class Account implements Serializable {
     @Id

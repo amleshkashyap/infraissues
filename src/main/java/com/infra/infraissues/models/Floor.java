@@ -7,6 +7,7 @@ import lombok.Data;
 import java.io.Serializable;
 
 @Entity
+@Table(name = "tables")
 @Data
 public class Floor implements Serializable {
     @Id

@@ -7,6 +7,7 @@ import lombok.Data;
 import java.io.Serializable;
 
 @Entity
+@Table(name = "issues")
 @Data
 public class Issue implements Serializable {
     @Id

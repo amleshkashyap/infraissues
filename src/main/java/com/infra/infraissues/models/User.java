@@ -7,6 +7,7 @@ import lombok.Data;
 import java.io.Serializable;
 
 @Entity
+@Table(name = "users")
 @Data
 public class User implements Serializable {
     @Id
@@ -35,6 +36,9 @@ public class User implements Serializable {
     @ManyToOne(fetch = FetchType.LAZY)
     @JsonBackReference
     private Account account;
+
+    @Column(name = "account_id", insertable = false, updatable = false)
+    private Integer accountId;
 
     @JoinColumn(name = "role_id", referencedColumnName = "id")
     @ManyToOne(fetch = FetchType.EAGER)
