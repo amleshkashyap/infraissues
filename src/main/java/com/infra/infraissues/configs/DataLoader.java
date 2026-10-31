@@ -43,13 +43,17 @@ public class DataLoader implements CommandLineRunner {
             userRepository.save(user);
             System.out.println("Added role admin along with an admin user.");
         }
-        if (roleRepository.countRolesByName("ROLE_MANAGER") == 0) {
-            roleRepository.save(new Role("ROLE_MANAGER"));
-            System.out.println("Added role manager");
+        if (roleRepository.countRolesByName("ROLE_STAFF") == 0) {
+            roleRepository.save(new Role("ROLE_STAFF"));
+            System.out.println("Added role staff");
         }
-        if (roleRepository.countRolesByName("ROLE_EMPLOYEE") == 0) {
-            roleRepository.save(new Role("ROLE_EMPLOYEE"));
-            System.out.println("Added role employee");
+        if (roleRepository.countRolesByName("ROLE_FACULTY") == 0) {
+            roleRepository.save(new Role("ROLE_FACULTY"));
+            System.out.println("Added role faculty");
+        }
+        if (roleRepository.countRolesByName("ROLE_STUDENT") == 0) {
+            roleRepository.save(new Role("ROLE_STUDENT"));
+            System.out.println("Added role student");
         }
     }
 }

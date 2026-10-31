@@ -21,4 +21,7 @@ public class IssueStatus implements Serializable {
 
     @Column
     private String status;
+
+    @Column
+    private Long createdAt;
 }

@@ -23,4 +23,13 @@ public class Issue implements Serializable {
     @ManyToOne
     @JsonBackReference
     private User createdBy;
+
+    @Column
+    private Long createdAt;
+
+    @Column
+    private String heading;
+
+    @Column
+    private String details;
 }

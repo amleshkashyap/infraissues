@@ -1,14 +1,18 @@
 package com.infra.infraissues.models;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.infra.infraissues.controllers.models.UserModel;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.io.Serializable;
 
 @Entity
 @Table(name = "users")
 @Data
+@NoArgsConstructor
 public class User implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -43,4 +47,16 @@ public class User implements Serializable {
     @JoinColumn(name = "role_id", referencedColumnName = "id")
     @ManyToOne(fetch = FetchType.EAGER)
     private Role role;
+
+    @OneToOne
+    private Profile profile;
+
+    public User (UserModel userModel, Account account, Role role, PasswordEncoder passwordEncoder) {
+        this.email = userModel.getEmail();
+        this.firstName = userModel.getFirstName();
+        this.lastName = userModel.getLastName();
+        this.password = passwordEncoder.encode(userModel.getPassword());
+        this.account = account;
+        this.role = role;
+    }
 }

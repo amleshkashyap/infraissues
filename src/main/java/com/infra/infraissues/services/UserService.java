@@ -1,0 +1,59 @@
+package com.infra.infraissues.services;
+
+import com.infra.infraissues.controllers.dto.UserDTO;
+import com.infra.infraissues.controllers.models.UserModel;
+import com.infra.infraissues.models.Account;
+import com.infra.infraissues.models.Role;
+import com.infra.infraissues.models.User;
+import com.infra.infraissues.repositories.RoleRepository;
+import com.infra.infraissues.repositories.UserRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+@Service
+public class UserService {
+    private final UserRepository userRepository;
+    private final RoleRepository roleRepository;
+    private final PasswordEncoder passwordEncoder;
+
+    public UserService(
+            UserRepository userRepository,
+            RoleRepository roleRepository,
+            PasswordEncoder passwordEncoder
+    ) {
+        this.userRepository = userRepository;
+        this.roleRepository = roleRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
+
+    public List<UserDTO> buildUserDetails(List<User> users) {
+        List<UserDTO> userDetails = new ArrayList<>();
+        for (User u: users) {
+            userDetails.add(new UserDTO(u));
+        }
+        return userDetails;
+    }
+
+    public List<UserDTO> getUsersByAccount(Integer accountId) {
+        List<User> users = this.userRepository.findAllByAccountId(accountId);
+        return this.buildUserDetails(users);
+    }
+
+    public Optional<User> getUserById(Integer userId) {
+        return this.userRepository.findById(userId);
+    }
+
+    public UserDTO createUser(UserModel userModel, Account account) {
+        Role role = this.roleRepository.findByName(userModel.getRoleName()).orElse(null);
+        if (role == null) {
+            throw new IllegalArgumentException("Invalid Role");
+        }
+        User user = new User(userModel, account, role, this.passwordEncoder);
+        user = this.userRepository.save(user);
+        return new UserDTO(user);
+    }
+}
