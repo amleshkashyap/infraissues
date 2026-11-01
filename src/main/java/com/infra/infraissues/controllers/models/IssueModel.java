@@ -10,7 +10,9 @@ public class IssueModel {
     @NotNull
     private Long deviceId;
     @NotNull
-    private Integer userId;
+    private Long userId;
     @NotNull
-    private String message;
+    private String heading;
+    @NotNull
+    private String details;
 }

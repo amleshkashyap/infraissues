@@ -1,9 +1,82 @@
 package com.infra.infraissues.controllers;
 
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.infra.infraissues.controllers.dto.UserDTO;
+import com.infra.infraissues.controllers.models.UserModel;
+import com.infra.infraissues.exceptions.ResourceNotFoundException;
+import com.infra.infraissues.models.Account;
+import com.infra.infraissues.models.User;
+import com.infra.infraissues.repositories.AccountRepository;
+import com.infra.infraissues.services.UserService;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.Objects;
 
 @RestController
 @RequestMapping("/api/v1/accounts/{accountId}/users")
 public class UserController {
+    private final UserService userService;
+    private final AccountRepository accountRepository;
+
+    public UserController(
+            UserService userService,
+            AccountRepository accountRepository
+    ) {
+        this.userService = userService;
+        this.accountRepository = accountRepository;
+    }
+
+    @ModelAttribute("account")
+    public Account getAccount(@PathVariable Integer accountId) {
+        Account account = this.accountRepository.findById(accountId).orElse(null);
+        if (account == null) {
+            throw new RuntimeException("Account Not Found");
+        }
+        return account;
+    }
+
+    @GetMapping
+    public ResponseEntity<List<UserDTO>> getUsers(
+            @PathVariable Integer accountId,
+            @RequestParam(required = false) Integer departmentId
+    ) {
+        return ResponseEntity.ok(this.userService.getUsersByAccount(accountId));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<UserDTO> getUser(@PathVariable Integer id) {
+        return ResponseEntity.ok(this.userService.getUserDTOById(id));
+    }
+
+    @PostMapping
+    public ResponseEntity<UserDTO> createUser(
+            @ModelAttribute("account") Account account,
+            @RequestBody UserModel userModel
+    ) {
+        return ResponseEntity.ok(this.userService.createUser(userModel, account));
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<UserDTO> patchUser(
+            @PathVariable Integer id,
+            @RequestParam(required = false) String firstName,
+            @RequestParam(required = false) String lastName,
+            @RequestParam(required = false) String mobileNumber
+    ) {
+        User user = this.userService.getUserById(id).orElse(null);
+        if (Objects.isNull(user)) {
+            throw new ResourceNotFoundException("User Not Found");
+        }
+        if (!Objects.isNull(firstName)) {
+            user.setFirstName(firstName);
+        }
+        if (!Objects.isNull(lastName)) {
+            user.setLastName(lastName);
+        }
+        if (!Objects.isNull(mobileNumber)) {
+            user.setMobileNumber(mobileNumber);
+        }
+        return ResponseEntity.ok(this.userService.saveUser(user));
+    }
 }

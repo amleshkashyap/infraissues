@@ -4,6 +4,7 @@ import com.infra.infraissues.controllers.dto.SortedIssuesDTO;
 import com.infra.infraissues.models.Issue;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -44,9 +45,35 @@ public interface IssueRepository extends CrudRepository<Issue, Long> {
               )
             AS t
             ON t.device_id = p.id
+            WHERE t.device_id IN (
+              SELECT d.id
+              FROM devices d
+              INNER JOIN buildings b
+              ON b.id = d.building_id
+              WHERE b.account_id = :accountId
+            )
             ORDER BY p.count desc, t.created_on desc;
             """,
             nativeQuery = true
     )
-    public List<SortedIssuesDTO> getSortedIssues();
+    public List<SortedIssuesDTO> getSortedIssues(@Param("accountId") Integer accountId);
+
+    @Query(
+            value = """
+            SELECT COUNT(*)
+            FROM buildings b
+            INNER JOIN
+              (
+                SELECT d.building_id as jid
+                FROM issues i
+                INNER JOIN devices d
+                ON d.id = i.device_id
+                WHERE i.id = :id
+              ) as j
+            ON j.jid = b.id
+            AND b.account_id = :accountId;
+            """,
+            nativeQuery = true
+    )
+    public int checkIfIssueInAccount(@Param("id") Long id, @Param("accountId") Integer accountId);
 }

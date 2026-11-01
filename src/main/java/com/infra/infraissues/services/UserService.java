@@ -2,11 +2,13 @@ package com.infra.infraissues.services;
 
 import com.infra.infraissues.controllers.dto.UserDTO;
 import com.infra.infraissues.controllers.models.UserModel;
+import com.infra.infraissues.exceptions.ResourceNotFoundException;
 import com.infra.infraissues.models.Account;
 import com.infra.infraissues.models.Role;
 import com.infra.infraissues.models.User;
 import com.infra.infraissues.repositories.RoleRepository;
 import com.infra.infraissues.repositories.UserRepository;
+import jakarta.persistence.criteria.CriteriaBuilder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -47,6 +49,15 @@ public class UserService {
         return this.userRepository.findById(userId);
     }
 
+    public UserDTO getUserDTOById(Integer userId) {
+        Optional<User> user = this.userRepository.findById(userId);
+        if (user.isEmpty()) {
+            throw new ResourceNotFoundException("User Not Found");
+        }
+        User u = user.get();
+        return new UserDTO(u);
+    }
+
     public UserDTO createUser(UserModel userModel, Account account) {
         Role role = this.roleRepository.findByName(userModel.getRoleName()).orElse(null);
         if (role == null) {
@@ -55,5 +66,10 @@ public class UserService {
         User user = new User(userModel, account, role, this.passwordEncoder);
         user = this.userRepository.save(user);
         return new UserDTO(user);
+    }
+
+    public UserDTO saveUser(User storedUser) {
+        storedUser = this.userRepository.save(storedUser);
+        return new UserDTO(storedUser);
     }
 }

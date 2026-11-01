@@ -19,6 +19,9 @@ public class Issue implements Serializable {
     @JsonBackReference
     private Device device;
 
+    @Column(name = "device_id", insertable = false, updatable = false)
+    private Long deviceId;
+
     @JoinColumn(name = "created_by", referencedColumnName = "id")
     @ManyToOne
     @JsonBackReference

@@ -17,10 +17,13 @@ public class Device implements Serializable {
     @Column(unique = true)
     private String name;
 
-    @JoinColumn(name = "floor_id", referencedColumnName = "id")
+    @JoinColumn(name = "building_id", referencedColumnName = "id")
     @ManyToOne
     @JsonBackReference
-    private Floor floor;
+    private Building building;
+
+    @Column
+    private Integer floor;
 
     @JoinColumn(name = "category_id", referencedColumnName = "id")
     @ManyToOne
