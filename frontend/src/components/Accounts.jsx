@@ -63,7 +63,8 @@ function Accounts() {
                 throw new Error("Failed to fetch accounts");
             }
 
-            const result = await response.json();
+            let result = await response.json();
+            result = result.data;
 
             // Expected:
             // [
@@ -169,8 +170,8 @@ function Accounts() {
                                                 <StyledTableCell component="th" scope="row">
                                                     {page * PAGE_SIZE + index + 1}
                                                 </StyledTableCell>
-                                                <StyledTableCell align="right">{account.id}</StyledTableCell>
-                                                <StyledTableCell align="right"><Link to={`/accounts/${account.id}`}
+                                                <StyledTableCell align="right">{account._id}</StyledTableCell>
+                                                <StyledTableCell align="right"><Link to={`/accounts/${account._id}`}
                                                                                      className="user-link">
                                                     {account.name}
                                                 </Link></StyledTableCell>

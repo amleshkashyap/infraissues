@@ -7,48 +7,63 @@ import {
 
 import Accounts from "./components/Accounts";
 import Login from "./components/Login";
-import ProtectedRoute from "./components/ProtectedRoute";
-import Unauthorized from "./components/Unauthorized";
-import AuthenticatedLayout from "./components/AuthenticatedLayout";
+import NewIssues from "./components/NewIssues.jsx";
+import AssignedIssues from "./components/AssignedIssues.jsx";
+import StaffProfile from "./components/StaffProfile.jsx";
+import RaiseIssue from "./components/RaiseIssue.jsx";
+import MyIssues from "./components/MyIssues.jsx";
+import Profile from "./components/Profile.jsx";
+import Dashboard from "./components/Dashboard.jsx";
+import AssignIssues from "./components/AssignIssues.jsx";
+import AllIssues from "./components/AllIssues.jsx";
+import StaffManagement from "./components/StaffManagement.jsx";
+import AdminProfile from "./components/AdminProfile.jsx";
+import Logout from "./components/auth/Logout.jsx";
+import {ToastContainer} from "react-toastify";
 
 function App() {
   return (
-      <BrowserRouter>
+      <>
         <Routes>
-          <Route
-              path="/"
-              element={<Navigate to="/login" replace />}
-          />
+          <Route element={<Login />} path="/" />
 
-          <Route
-              path="/login"
-              element={<Login />}
-          />
-
-          <Route element={<ProtectedRoute />}>
-            <Route element={<AuthenticatedLayout />}>
-
-              <Route
-                  path="/unauthorized"
-                  element={<Unauthorized />}
-              />
-
-              {/* ADMIN */}
-
-              <Route element={<ProtectedRoute
-                  allowedRoles={["ROLE_ADMIN",]}
-              />}>
-                <Route
-                    path="/accounts"
-                    element={<Accounts />}
-                />
-
-              </Route>
-            </Route>
+          <Route element={<Dashboard role="ROLE_ADMIN" />} path="/adminDashboard">
+            <Route element={<AssignIssues />} path="/adminDashboard/assignIssues" />
+            <Route element={<AllIssues />} path="/adminDashboard/alIssues" />
+            <Route element={<StaffManagement />} path="/adminDashboard/staffManagement" />
+            <Route element={<AdminProfile />} path="/adminDashboard/profile" />
+            <Route element={<Navigate replace to="/logout" />} path="logout" />
           </Route>
 
+          <Route element={<Dashboard role="ROLE_STAFF" />} path="/staffDashboard">
+            <Route element={<NewIssues />} path="newIssues" />
+            <Route element={<AssignedIssues />} path="assignedIssues" />
+            <Route element={<StaffProfile />} path="profile" />
+            <Route element={<Navigate replace to="/logout" />} path="logout" />
+          </Route>
+
+          <Route element={<Dashboard role="ROLE_FACULTY" />} path="/simpleDashboard">
+            <Route element={<RaiseIssue />} path="raiseIssue" />
+            <Route element={<MyIssues />} path="myIssues" />
+            <Route element={<Profile />} path="profile" />
+            <Route element={<Navigate replace to="/logout" />} path="logout" />
+            <Route element={<MyIssues />} index />
+          </Route>
+
+          <Route element={<Dashboard role="ROLE_STUDENT" />} path="/simpleDashboard">
+            <Route element={<RaiseIssue />} path="raiseIssue" />
+            <Route element={<MyIssues />} path="myIssues" />
+            <Route element={<Profile />} path="profile" />
+            <Route element={<Navigate replace to="/logout" />} path="logout" />
+            <Route element={<MyIssues />} index />
+          </Route>
+
+          <Route element={<Logout />} path="/logout" />
+          <Route element={<Navigate replace to="/simpleDashboard" />} path="/userDashboard/*" />
+          <Route element={<Navigate replace to="/" />} path="*" />
         </Routes>
-      </BrowserRouter>
+        <ToastContainer autoClose={3500} position="top-center" />
+      </>
   );
 }
 

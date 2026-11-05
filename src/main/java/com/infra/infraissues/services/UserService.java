@@ -8,7 +8,6 @@ import com.infra.infraissues.models.Role;
 import com.infra.infraissues.models.User;
 import com.infra.infraissues.repositories.RoleRepository;
 import com.infra.infraissues.repositories.UserRepository;
-import jakarta.persistence.criteria.CriteriaBuilder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 

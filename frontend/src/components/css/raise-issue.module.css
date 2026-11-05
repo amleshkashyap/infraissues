@@ -1,0 +1,118 @@
+.page {
+  max-width: 760px;
+}
+
+.heading {
+  margin-bottom: 20px;
+}
+
+.heading h2 {
+  margin: 0 0 6px;
+  color: #20263a;
+  font-size: 19px;
+}
+
+.heading p {
+  margin: 0;
+  color: #737b8f;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.form {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  border: 1px solid #e8eaf0;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  color: #30374a;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #dfe2e9;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #242a3b;
+  font: inherit;
+  font-size: 13px;
+}
+
+.field input,
+.field select {
+  min-height: 44px;
+}
+
+.field textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: #7165dc;
+  box-shadow: 0 0 0 3px rgba(81, 69, 205, 0.12);
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #a0a6b4;
+}
+
+.submitButton {
+  min-height: 44px;
+  align-self: flex-start;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #5145cd;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.submitButton:hover {
+  background: #4338b5;
+}
+
+.submitButton:focus-visible {
+  outline: 3px solid rgba(81, 69, 205, 0.25);
+  outline-offset: 3px;
+}
+
+.demoNote {
+  margin: -8px 0 0;
+  color: #9298a7;
+  font-size: 11px;
+}
+
+@media (max-width: 480px) {
+  .form {
+    padding: 18px;
+  }
+
+  .submitButton {
+    width: 100%;
+  }
+}

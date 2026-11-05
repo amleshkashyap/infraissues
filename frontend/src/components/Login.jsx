@@ -1,144 +1,153 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import style from './css/login.module.css'
 
 function Login() {
-    const navigate = useNavigate();
+  const [userId, setUserId] = useState('')
+  const [password, setPassword] = useState('')
+  const [role, setRole] = useState('admin')
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate()
+  const idLabel = role === 'student' ? 'Student ID' : 'Staff ID'
 
-    const [username, setUsername] = useState("");
-    const [password, setPassword] = useState("");
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState("");
+  function handleUserIdChange(event) {
+    setUserId(event.target.value)
+  }
 
-    const handleLogin = async (event) => {
-        event.preventDefault();
+  function handlePasswordChange(event) {
+    setPassword(event.target.value)
+  }
 
-        setError("");
+  function handleRoleChange(event) {
+    setRole(event.target.value)
+  }
 
-        if (!username.trim() || !password) {
-            setError("Username and password are required.");
-            return;
-        }
+  const handleLogin = async (event) => {
+    event.preventDefault();
 
-        try {
-            setLoading(true);
+    setError("");
 
-            const response = await fetch("/api/v1/auth/login", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    username: username.trim(),
-                    password,
-                }),
-            });
+    if (!userId.trim() || !password) {
+      setError("UserId and password are required.");
+      return;
+    }
 
-            if (!response.ok) {
-                throw new Error("Login failed");
-            }
+    try {
+      setLoading(true);
 
-            const result = await response.json();
+      const response = await fetch("/api/v1/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          username: userId.trim(),
+          password,
+        }),
+      });
 
-            /*
-             * Expected:
-             *
-             * {
-             *   token: "...",
-             *   role: "ROLE_ADMIN",
-             *   userId: 123
-             * }
-             */
+      if (!response.ok) {
+        throw new Error("Login failed");
+      }
 
-            if (!result.token || !result.role) {
-                throw new Error("Invalid login response");
-            }
+      let result = await response.json();
 
-            localStorage.setItem("jwt", result.token);
-            localStorage.setItem("role", result.role);
-            localStorage.setItem("userId", String(result.userId));
-            localStorage.setItem("accountId", String(result.accountId));
+      if (!result.token || !result.role) {
+        throw new Error("Invalid login response");
+      }
 
-            // Redirect based on role.
-            switch (result.role) {
-                case "ROLE_ADMIN":
-                    navigate("/accounts", { replace: true });
-                    break;
+      localStorage.setItem("jwt", result.token);
+      localStorage.setItem("role", result.role);
+      localStorage.setItem("userId", String(result.userId));
+      localStorage.setItem("accountId", String(result.accountId));
 
-                case "ROLE_EMPLOYEE":
-                    navigate(`/employees/${result.userId}`, { replace: true });
-                    break;
+      console.log("Routing Now");
 
-                default:
-                    throw new Error("Unknown role");
-            }
-        } catch (err) {
-            setError("Login failed");
-        } finally {
-            setLoading(false);
-        }
-    };
+      // Redirect based on role.
+      switch (result.role) {
+        case "ROLE_ADMIN":
+          console.log("Routing To Admin");
+          navigate("/adminDashboard", { replace: true });
+          break;
 
-    return (
-        <div className="login-page">
+        case "ROLE_STAFF":
+          navigate("/staffDashboard", { replace: true });
+          break;
 
-            {/* Top-right error message */}
-            {error && (
-                <div className="login-error">
-                    {error}
-                </div>
-            )}
+        case "ROLE_STUDENT":
+          navigate("/simpleDashboard", { replace: true });
+          break;
 
-            <div className="login-card">
-                <h1>Login</h1>
+        case "ROLE_FACULTY":
+          navigate("/simpleDashboard", { replace: true });
+          break;
 
-                <form onSubmit={handleLogin}>
+        default:
+          throw new Error("Unknown role");
+      }
+    } catch (err) {
+      setError("Login failed");
+    } finally {
+      setLoading(false);
+    }
+  };
 
-                    <div className="form-group">
-                        <label htmlFor="username">
-                            Username
-                        </label>
-
-                        <input
-                            id="username"
-                            type="text"
-                            value={username}
-                            onChange={(event) =>
-                                setUsername(event.target.value)
-                            }
-                            autoComplete="username"
-                            disabled={loading}
-                        />
-                    </div>
-
-                    <div className="form-group">
-                        <label htmlFor="password">
-                            Password
-                        </label>
-
-                        <input
-                            id="password"
-                            type="password"
-                            value={password}
-                            onChange={(event) =>
-                                setPassword(event.target.value)
-                            }
-                            autoComplete="current-password"
-                            disabled={loading}
-                        />
-                    </div>
-
-                    <button
-                        type="submit"
-                        className="login-button"
-                        disabled={loading}
-                    >
-                        {loading ? "Logging in..." : "Login"}
-                    </button>
-
-                </form>
-            </div>
+  return (
+    <main className={style.page}>
+      <section className={style.loginCard}>
+        <div className={style.brandMark} aria-hidden="true">
+          S
         </div>
-    );
+        <p className={style.eyebrow}>WELCOME BACK</p>
+        <h1 className={style.title}>Sign in to your account</h1>
+        <p className={style.subtitle}>
+          Enter your details to continue to your workspace.
+        </p>
+
+        <div className={style.demoNotice} role="note">
+          Frontend demo only. Authentication is not connected.
+        </div>
+
+        <form className={style.form} onSubmit={handleLogin}>
+          <div className={style.field}>
+            <label htmlFor="userId">{idLabel}</label>
+            <input
+              autoComplete="username"
+              id="userId"
+              name="userId"
+              onChange={handleUserIdChange}
+              placeholder={`Enter your ${idLabel.toLowerCase()}`}
+              required
+              type="text"
+              value={userId}
+            />
+          </div>
+
+          <div className={style.field}>
+            <label htmlFor="password">Password</label>
+            <input
+              autoComplete="current-password"
+              id="password"
+              name="password"
+              onChange={handlePasswordChange}
+              placeholder="Enter your password"
+              required
+              type="password"
+              value={password}
+            />
+          </div>
+
+          <button className={style.submitButton} type="submit">
+            Sign in
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <p className={style.footerText}>Role selection is for demo navigation only.</p>
+      </section>
+    </main>
+  )
 }
 
-export default Login;
+export default Login

@@ -13,6 +13,11 @@ function AppHeader() {
             return;
         }
 
+        if (role !== "ROLE_ADMIN") {
+            navigate(`/issues/${userId}`);
+            return;
+        }
+
         // Fallback
         navigate("/login");
     };

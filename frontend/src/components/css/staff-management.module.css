@@ -1,0 +1,115 @@
+.page {
+  max-width: 1000px;
+}
+
+.heading {
+  margin-bottom: 20px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.heading h2 {
+  margin: 0 0 6px;
+  color: #20263a;
+  font-size: 19px;
+}
+
+.heading p {
+  margin: 0;
+  color: #737b8f;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.count {
+  flex: 0 0 auto;
+  padding: 7px 10px;
+  border-radius: 20px;
+  background: #f0efff;
+  color: #5145cd;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.staffList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.staffCard {
+  min-width: 0;
+  padding: 15px 18px;
+  display: grid;
+  grid-template-columns: auto minmax(140px, 1fr) minmax(120px, 0.8fr) auto;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid #e8eaf0;
+  border-radius: 11px;
+  background: #fff;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #eeeaff;
+  color: #5145cd;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.staffInfo h3 {
+  margin: 0 0 4px;
+  color: #30374a;
+  font-size: 12px;
+}
+
+.staffInfo p {
+  margin: 0;
+  color: #9298a7;
+  font-size: 10px;
+}
+
+.department {
+  color: #525a6e;
+  font-size: 11px;
+}
+
+.workload {
+  padding: 6px 9px;
+  border-radius: 20px;
+  background: #edf5ff;
+  color: #2764a5;
+  font-size: 10px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.demoNote {
+  margin: 14px 0 0;
+  color: #9298a7;
+  font-size: 11px;
+}
+
+@media (max-width: 640px) {
+  .staffCard {
+    grid-template-columns: auto 1fr;
+  }
+
+  .department,
+  .workload {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 480px) {
+  .heading {
+    flex-direction: column;
+  }
+}
