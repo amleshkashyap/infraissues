@@ -2,13 +2,13 @@ import { useOutletContext } from 'react-router-dom'
 import style from './css/staff-management.module.css'
 
 function StaffManagement() {
-  const { availableStaff, complaints } = useOutletContext()
+  const { staff, issues } = useOutletContext()
 
   function getAssignedCount(staffId) {
-    return complaints.filter(
-      (complaint) =>
-        complaint.assignedTo === staffId &&
-        (complaint.status === 'Processing' || complaint.status === 'New'),
+    return issues.filter(
+      (issue) =>
+        issue.assignedTo === staffId &&
+        (issue.status === 'PROCESSING' || issue.status === 'CREATED'),
     ).length
   }
   return (
@@ -18,22 +18,21 @@ function StaffManagement() {
           <h2>Staff management</h2>
           <p>View staff members and their active complaint assignments.</p>
         </div>
-        <span className={style.count}>{availableStaff.length} staff members</span>
+        <span className={style.count}>{staff.length} staff members</span>
       </div>
 
       <div className={style.staffList}>
-        {availableStaff.map((staff) => (
-          <article className={style.staffCard} key={staff.id}>
+        {staff.map((st) => (
+          <article className={style.staffCard} key={st.id}>
             <div className={style.avatar} aria-hidden="true">
-              {staff.name.charAt(0)}
+              {st.name.charAt(0)}
             </div>
             <div className={style.staffInfo}>
-              <h3>{staff.name}</h3>
-              <p>{staff.id}</p>
+              <h3>{st.name}</h3>
+              <p>{st.id}</p>
             </div>
-            <span className={style.department}>{staff.department}</span>
             <span className={style.workload}>
-              {getAssignedCount(staff.id)} active complaints
+              {getAssignedCount(st.id)} active complaints
             </span>
           </article>
         ))}

@@ -2,11 +2,12 @@ import { useOutletContext } from 'react-router-dom'
 import style from './css/all-issues.module.css'
 
 function AllIssues() {
-  const { complaints, availableStaff } = useOutletContext()
+  const { issues, staff } = useOutletContext()
+  console.log("Reading All Issues");
 
   function getStaffName(staffId) {
-    const staff = availableStaff.find((member) => member.id === staffId)
-    return staff ? staff.name : staffId || 'Unassigned'
+    const st = staff.find((member) => member.id === staffId)
+    return st ? st.name : staffId || 'Unassigned'
   }
 
   return (
@@ -16,7 +17,7 @@ function AllIssues() {
           <h2>All complaints</h2>
           <p>Review every complaint and its current assignment and status.</p>
         </div>
-        <span className={style.count}>{complaints.length} total</span>
+        <span className={style.count}>{issues.length} total</span>
       </div>
 
       <div className={style.tableCard}>
@@ -33,21 +34,26 @@ function AllIssues() {
               </tr>
             </thead>
             <tbody>
-              {complaints.map((complaint) => (
-                <tr key={complaint.id}>
+            {issues.length === 0 ? (
+                <tr>
+                  <td>No Issues Have Been Found.</td>
+                </tr>
+            ) : (
+              issues.map((issue) => (
+                <tr key={issue.id}>
                   <td>
-                    <strong>{complaint.subject}</strong>
-                    <span className={style.complaintId}>{complaint.id}</span>
-                    <span className={style.description}>{complaint.description}</span>
+                    <strong>{issue.heading}</strong>
+                    <span className={style.complaintId}>{issue.id}</span>
+                    <span className={style.description}>{issue.details}</span>
                   </td>
-                  <td>{complaint.submittedBy}</td>
-                  <td>{getStaffName(complaint.assignedTo)}</td>
-                  <td>{complaint.submittedDate}</td>
+                  <td>{issue.createdBy}</td>
+                  <td>{getStaffName(issue.assignedTo)}</td>
+                  <td>{issue.createdOn}</td>
                   <td>
-                    <span className={style.status}>{complaint.status}</span>
+                    <span className={style.status}>{issue.status}</span>
                   </td>
                 </tr>
-              ))}
+              )))}
             </tbody>
           </table>
         </div>

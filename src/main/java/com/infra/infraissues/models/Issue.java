@@ -27,6 +27,11 @@ public class Issue implements Serializable {
     @JsonBackReference
     private User createdBy;
 
+    @JoinColumn(name = "assigned_to", referencedColumnName = "id")
+    @ManyToOne
+    @JsonBackReference
+    private User assignedTo;
+
     @Column
     private Long createdAt;
 

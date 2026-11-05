@@ -7,6 +7,7 @@ import com.infra.infraissues.models.Account;
 import com.infra.infraissues.models.User;
 import com.infra.infraissues.repositories.AccountRepository;
 import com.infra.infraissues.services.UserService;
+import org.hibernate.query.QueryParameter;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -39,8 +40,13 @@ public class UserController {
     @GetMapping
     public ResponseEntity<List<UserDTO>> getUsers(
             @PathVariable Integer accountId,
-            @RequestParam(required = false) Integer departmentId
+            @RequestParam(required = false) String roleName
     ) {
+        if (!Objects.isNull(roleName)) {
+            if (roleName.equals("ROLE_STAFF")) {
+                return ResponseEntity.ok(this.userService.getStaffUsersByAccount(accountId));
+            }
+        }
         return ResponseEntity.ok(this.userService.getUsersByAccount(accountId));
     }
 

@@ -39,13 +39,26 @@ public class UserService {
         return userDetails;
     }
 
+    public User getReferenceById(Long id) {
+        return this.userRepository.getReferenceById(id);
+    }
+
     public List<UserDTO> getUsersByAccount(Integer accountId) {
         List<User> users = this.userRepository.findAllByAccountId(accountId);
         return this.buildUserDetails(users);
     }
 
+    public List<UserDTO> getStaffUsersByAccount(Integer accountId) {
+        List<User> users = this.userRepository.findAllStaffByAccountId(accountId);
+        return this.buildUserDetails(users);
+    }
+
     public Optional<User> getUserById(Integer userId) {
         return this.userRepository.findById(userId);
+    }
+
+    public User getFirstAdminUser(Integer accountId) {
+        return this.userRepository.findFirstAdminForAccount(accountId);
     }
 
     public UserDTO getUserDTOById(Integer userId) {

@@ -1,6 +1,6 @@
 import style from './css/content.module.css'
 
-function Content({ role, userId }) {
+function Content({ children, role, userId }) {
   const roleName = role;
 
   return (
@@ -18,6 +18,7 @@ function Content({ role, userId }) {
         </div>
       </header>
 
+      {role === "ROLE_FACULTY" ? (
         <>
           <section aria-labelledby="welcome-title" className={style.welcomeCard}>
             <p className={style.eyebrow}>{roleName.toUpperCase()} WORKSPACE</p>
@@ -38,6 +39,9 @@ function Content({ role, userId }) {
             </div>
           </section>
         </>
+          ): (
+          children
+          )}
     </main>
   )
 }

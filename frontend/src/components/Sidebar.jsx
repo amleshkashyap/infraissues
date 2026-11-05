@@ -1,11 +1,28 @@
 
 import { NavLink, Link } from 'react-router-dom'
-import style from '../css/sidebar.module.css'
+import style from './css/sidebar.module.css'
 
 function Sidebar({ role }) {
 
   const roleName = role;
-  const dashboardPath = `/simpleDashboard`
+  let dashboardPath;
+  switch (role) {
+    case "ROLE_ADMIN":
+      dashboardPath = '/adminDashboard';
+      break;
+    case "ROLE_STAFF":
+      dashboardPath = '/staffDashboard';
+      break;
+    case "ROLE_STUDENT":
+      dashboardPath = '/simpleDashboard';
+      break;
+    case "ROLE_FACULTY":
+      dashboardPath = '/simpleDashboard';
+      break;
+    default:
+      dashboardPath = '/simpleDashboard';
+      break;
+  }
 
   const studentLinks = [
     { label: 'Raise Issue', path: `${dashboardPath}/raiseIssue`, icon: '+' },
@@ -22,17 +39,17 @@ function Sidebar({ role }) {
   ]
 
   const staffLinks = [
-    { label: 'New Issues', path: '/staffDashboard', icon: '+' },
-    { label: 'Assigned Issues', path: `/staffDashboard/assignedIssues`, icon: '≡' },
-    { label: 'Profile', path: `/staffDashboard/profile`, icon: '○' },
+    { label: 'New Issues', path: `${dashboardPath}/`, icon: '+' },
+    { label: 'Assigned Issues', path: `${dashboardPath}/assignedIssues`, icon: '≡' },
+    { label: 'Profile', path: `${dashboardPath}/profile`, icon: '○' },
     { label: 'Logout', path: '/logout', icon: '↪' },
   ]
 
   const adminLinks = [
-    { label: 'Assign Issues', path: `/adminDashboard/assignIssues`, icon: '↗' },
-    { label: 'All Issues', path: `/adminDashboard/allIssues`, icon: '≡' },
-    { label: 'Staff Management', path: `/adminDashboard/staffManagement`, icon: '♙' },
-    { label: 'Profile', path: `/adminDashboard/profile`, icon: '○' },
+    { label: 'Assign Issues', path: `${dashboardPath}/assignIssues`, icon: '↗' },
+    { label: 'All Issues', path: `${dashboardPath}/allIssues`, icon: '≡' },
+    { label: 'Staff Management', path: `${dashboardPath}/staffManagement`, icon: '♙' },
+    { label: 'Profile', path: `${dashboardPath}/profile`, icon: '○' },
     { label: 'Logout', path: '/logout', icon: '↪' },
   ]
 

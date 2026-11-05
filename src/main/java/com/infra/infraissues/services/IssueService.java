@@ -20,23 +20,26 @@ public class IssueService {
     private final IssueRepository issueRepository;
     private final IssueStatusRepository issueStatusRepository;
     private final PriorityRepository priorityRepository;
-    private final UserRepository userRepository;
+    private final UserService userService;
     private final DeviceRepository deviceRepository;
+    private final AssignmentHistoryRepository assignmentHistoryRepository;
     private final StateMachineFactory<IssueStates, IssueEvents> stateMachineFactory;
 
     public IssueService(
             IssueRepository issueRepository,
             IssueStatusRepository issueStatusRepository,
             PriorityRepository priorityRepository,
-            UserRepository userRepository,
+            UserService userService,
             DeviceRepository deviceRepository,
+            AssignmentHistoryRepository assignmentHistoryRepository,
             StateMachineFactory<IssueStates, IssueEvents> stateMachineFactory
     ) {
         this.issueRepository = issueRepository;
         this.issueStatusRepository = issueStatusRepository;
         this.priorityRepository = priorityRepository;
-        this.userRepository = userRepository;
+        this.userService = userService;
         this.deviceRepository = deviceRepository;
+        this.assignmentHistoryRepository = assignmentHistoryRepository;
         this.stateMachineFactory = stateMachineFactory;
     }
 
@@ -57,13 +60,22 @@ public class IssueService {
             throw new RuntimeException("Invalid Device ID Provided");
         }
         this.priorityRepository.upsertCounterByDeviceId(issueModel.getDeviceId());
+        long time = Instant.now().toEpochMilli();
         Issue issue = new Issue();
-        issue.setCreatedBy(this.userRepository.getReferenceById(issueModel.getUserId()));
+        issue.setCreatedBy(this.userService.getReferenceById(issueModel.getUserId()));
         issue.setDetails(issueModel.getDetails());
         issue.setHeading(issueModel.getHeading());
         issue.setDevice(this.deviceRepository.getReferenceById(issueModel.getDeviceId()));
-        issue.setCreatedAt(Instant.now().toEpochMilli());
+        issue.setCreatedAt(time);
+        User firstAdmin = this.userService.getFirstAdminUser(account.getId());
+        issue.setAssignedTo(firstAdmin);
         issue = this.issueRepository.save(issue);
+        AssignmentHistory assignmentHistory = new AssignmentHistory();
+        assignmentHistory.setAssignedTo(firstAdmin);
+        assignmentHistory.setIssue(issue);
+        assignmentHistory.setAssignedOn(time);
+        assignmentHistory.setReason("Created");
+        this.assignmentHistoryRepository.save(assignmentHistory);
         IssueStatus issueStatus = new IssueStatus();
         issueStatus.setStatus("CREATED");
         issueStatus.setIssue(issue);

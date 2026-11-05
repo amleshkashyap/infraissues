@@ -28,10 +28,11 @@ function App() {
           <Route element={<Login />} path="/" />
 
           <Route element={<Dashboard role="ROLE_ADMIN" />} path="/adminDashboard">
-            <Route element={<AssignIssues />} path="/adminDashboard/assignIssues" />
-            <Route element={<AllIssues />} path="/adminDashboard/alIssues" />
-            <Route element={<StaffManagement />} path="/adminDashboard/staffManagement" />
-            <Route element={<AdminProfile />} path="/adminDashboard/profile" />
+            <Route index element={<Navigate replace to="allIssues" />} />
+            <Route element={<AssignIssues />} path="assignIssues" />
+            <Route element={<AllIssues />} path="allIssues" />
+            <Route element={<StaffManagement />} path="staffManagement" />
+            <Route element={<AdminProfile />} path="profile" />
             <Route element={<Navigate replace to="/logout" />} path="logout" />
           </Route>
 
