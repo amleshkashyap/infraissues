@@ -1,6 +1,7 @@
 package com.infra.infraissues.repositories;
 
 import com.infra.infraissues.models.User;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.repository.query.Param;
@@ -12,7 +13,7 @@ import java.util.Optional;
 @Repository
 public interface UserRepository extends CrudRepository<User, Integer> {
     Optional<User> findOneWithRolesByEmailIgnoreCase(String email);
-    public List<User> findAllByAccountId(@Param("accountId") Integer accountId);
+    public List<User> findAllByAccountId(@Param("accountId") Integer accountId, Pageable pageable);
     public User getReferenceById(Long id);
     public boolean existsById(Long id);
     @Query(
@@ -40,5 +41,5 @@ public interface UserRepository extends CrudRepository<User, Integer> {
                     """,
             nativeQuery = true
     )
-    public List<User> findAllStaffByAccountId(@Param("accountId") Integer accountId);
+    public List<User> findAllStaffByAccountId(@Param("accountId") Integer accountId, Pageable pageable);
 }

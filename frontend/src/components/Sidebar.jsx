@@ -41,14 +41,17 @@ function Sidebar({ role }) {
   const staffLinks = [
     { label: 'New Issues', path: `${dashboardPath}/`, icon: '+' },
     { label: 'Assigned Issues', path: `${dashboardPath}/assignedIssues`, icon: '≡' },
+    { label: 'Raise Issue', path: `${dashboardPath}/raiseIssue`, icon: '+' },
     { label: 'Profile', path: `${dashboardPath}/profile`, icon: '○' },
     { label: 'Logout', path: '/logout', icon: '↪' },
   ]
 
   const adminLinks = [
     { label: 'Assign Issues', path: `${dashboardPath}/assignIssues`, icon: '↗' },
+    { label: 'Raise Issue', path: `${dashboardPath}/raiseIssue`, icon: '+' },
     { label: 'All Issues', path: `${dashboardPath}/allIssues`, icon: '≡' },
     { label: 'Staff Management', path: `${dashboardPath}/staffManagement`, icon: '♙' },
+    { label: 'User Management', path: `${dashboardPath}/userManagement`, icon: '♙' },
     { label: 'Profile', path: `${dashboardPath}/profile`, icon: '○' },
     { label: 'Logout', path: '/logout', icon: '↪' },
   ]

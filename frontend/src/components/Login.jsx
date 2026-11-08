@@ -9,7 +9,7 @@ function Login() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate()
-  const idLabel = role === 'student' ? 'Student ID' : 'Staff ID'
+  const idLabel = 'Email ID'
 
   function handleUserIdChange(event) {
     setUserId(event.target.value)
@@ -105,9 +105,6 @@ function Login() {
           Enter your details to continue to your workspace.
         </p>
 
-        <div className={style.demoNotice} role="note">
-          Frontend demo only. Authentication is not connected.
-        </div>
 
         <form className={style.form} onSubmit={handleLogin}>
           <div className={style.field}>
@@ -117,7 +114,7 @@ function Login() {
               id="userId"
               name="userId"
               onChange={handleUserIdChange}
-              placeholder={`Enter your ${idLabel.toLowerCase()}`}
+              placeholder={`Enter your Email ID`}
               required
               type="text"
               value={userId}
@@ -143,8 +140,6 @@ function Login() {
             <span aria-hidden="true">→</span>
           </button>
         </form>
-
-        <p className={style.footerText}>Role selection is for demo navigation only.</p>
       </section>
     </main>
   )

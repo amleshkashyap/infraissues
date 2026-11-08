@@ -1,6 +1,7 @@
 package com.infra.infraissues.repositories;
 
 import com.infra.infraissues.models.Device;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.repository.query.Param;
@@ -14,6 +15,8 @@ public interface DeviceRepository extends CrudRepository<Device, Long> {
     public Optional<Device> findByIdAndBuildingId(@Param("id") Long id, @Param("buildingId") Integer buildingId);
     public boolean existsByIdAndBuildingId(@Param("id") Long id, @Param("buildingId") Integer buildingId);
     public Device getReferenceById(Long id);
+    public List<Device> findAllByCategoryId(@Param("categoryId") Integer categoryId, Pageable pageable);
+    public List<Device> findAllByBuildingId(@Param("buildingId") Integer buildingId, Pageable pageable);
 
     @Query(
             value = """

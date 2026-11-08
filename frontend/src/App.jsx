@@ -20,6 +20,7 @@ import StaffManagement from "./components/StaffManagement.jsx";
 import AdminProfile from "./components/AdminProfile.jsx";
 import Logout from "./components/auth/Logout.jsx";
 import {ToastContainer} from "react-toastify";
+import UserManagement from "./components/UserManagement.jsx";
 
 function App() {
   return (
@@ -29,15 +30,18 @@ function App() {
 
           <Route element={<Dashboard role="ROLE_ADMIN" />} path="/adminDashboard">
             <Route index element={<Navigate replace to="allIssues" />} />
+            <Route element={<RaiseIssue />} path="raiseIssue" />
             <Route element={<AssignIssues />} path="assignIssues" />
             <Route element={<AllIssues />} path="allIssues" />
             <Route element={<StaffManagement />} path="staffManagement" />
+            <Route element={<UserManagement />} path="userManagement" />
             <Route element={<AdminProfile />} path="profile" />
             <Route element={<Navigate replace to="/logout" />} path="logout" />
           </Route>
 
           <Route element={<Dashboard role="ROLE_STAFF" />} path="/staffDashboard">
             <Route element={<NewIssues />} path="newIssues" />
+            <Route element={<RaiseIssue />} path="raiseIssue" />
             <Route element={<AssignedIssues />} path="assignedIssues" />
             <Route element={<StaffProfile />} path="profile" />
             <Route element={<Navigate replace to="/logout" />} path="logout" />

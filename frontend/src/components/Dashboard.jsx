@@ -18,6 +18,7 @@ function Dashboard({ role }) {
   const [page, setPage] = useState(0);
   const [issues, setIssues] = useState([]);
   const [staff, setStaff] = useState([]);
+  const [users, setUsers] = useState([]);
 
   const [profile, setProfile] = useState({
     name: `${role.charAt(0).toUpperCase()}${role.slice(1)} Member`,
@@ -59,8 +60,29 @@ function Dashboard({ role }) {
     setStaff(result);
   }
 
+  async function fetchUsers() {
+    const response = await apiFetch(`/api/v1/accounts/${accountId}/users`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      }
+    });
+
+    if (!response.ok) {
+      throw new Error("Failed To Get Users");
+    }
+
+    let result = await response.json();
+
+    setUsers(result);
+  }
+
   useEffect(() => {
     fetchStaff();
+  }, [page, accountId]);
+
+  useEffect(() => {
+    fetchUsers();
   }, [page, accountId]);
 
   useEffect(() => {
@@ -131,6 +153,7 @@ function Dashboard({ role }) {
               issues,
               staff,
               profile,
+              users,
               onAssignIssue: handleAssignIssue,
               onAcceptIssue: handleAcceptIssue,
               onRejectIssue: handleRejectIssue,

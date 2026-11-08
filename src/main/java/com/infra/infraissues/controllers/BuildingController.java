@@ -6,6 +6,8 @@ import com.infra.infraissues.models.Account;
 import com.infra.infraissues.models.Building;
 import com.infra.infraissues.repositories.AccountRepository;
 import com.infra.infraissues.repositories.BuildingRepository;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -36,8 +38,13 @@ public class BuildingController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Building>> getBuildings(@ModelAttribute("account") Account account) {
-        return ResponseEntity.ok(this.buildingRepository.findAllByAccountId(account.getId()));
+    public ResponseEntity<List<Building>> getBuildings(
+            @ModelAttribute("account") Account account,
+            @RequestParam(defaultValue = "0") int offset,
+            @RequestParam(defaultValue = "10") int limit
+    ) {
+        Pageable pageable = PageRequest.of(offset, limit);
+        return ResponseEntity.ok(this.buildingRepository.findAllByAccountId(account.getId(), pageable));
     }
 
     @GetMapping("/{id}")

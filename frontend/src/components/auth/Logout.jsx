@@ -9,6 +9,7 @@ function Logout() {
 
   useEffect(() => {
     sessionStorage.removeItem(DEMO_USER_ID_KEY)
+    localStorage.clear()
     toast.success('You have been signed out.', { toastId: 'demo-logout' })
     navigate('/', { replace: true })
   }, [navigate])
