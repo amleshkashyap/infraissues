@@ -6,6 +6,7 @@ import com.infra.infraissues.exceptions.ResourceNotFoundException;
 import com.infra.infraissues.models.*;
 import com.infra.infraissues.repositories.*;
 import jakarta.transaction.Transactional;
+import org.springframework.data.domain.Pageable;
 import org.springframework.statemachine.config.StateMachineFactory;
 import org.springframework.statemachine.transition.Transition;
 import org.springframework.stereotype.Service;
@@ -54,6 +55,10 @@ public class IssueService {
         return (this.issueRepository.checkIfIssueInAccount(id, accountId) >= 0);
     }
 
+    public List<Issue> getUserIssues(Long createdBy, Pageable pageable) {
+        return this.issueRepository.getUserIssues(createdBy, pageable);
+    }
+
     @Transactional
     public Issue createIssue(IssueModel issueModel, Account account) {
         if (this.deviceRepository.checkIfDeviceInAccount(issueModel.getDeviceId(), account.getId()) == 0) {
@@ -61,8 +66,12 @@ public class IssueService {
         }
         this.priorityRepository.upsertCounterByDeviceId(issueModel.getDeviceId());
         long time = Instant.now().toEpochMilli();
+        User user = this.userService.getReferenceById(issueModel.getUserId()).orElse(null);
+        if (Objects.isNull(user)) {
+            throw new ResourceNotFoundException("Invalid User");
+        }
         Issue issue = new Issue();
-        issue.setCreatedBy(this.userService.getReferenceById(issueModel.getUserId()));
+        issue.setCreatedBy(user);
         issue.setDetails(issueModel.getDetails());
         issue.setHeading(issueModel.getHeading());
         issue.setDevice(this.deviceRepository.getReferenceById(issueModel.getDeviceId()));

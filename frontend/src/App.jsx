@@ -21,6 +21,13 @@ import AdminProfile from "./components/AdminProfile.jsx";
 import Logout from "./components/auth/Logout.jsx";
 import {ToastContainer} from "react-toastify";
 import UserManagement from "./components/UserManagement.jsx";
+import AddBuilding from "./components/AddBuilding.jsx";
+import AddCategory from "./components/AddCategory.jsx";
+import AddDevice from "./components/AddDevice.jsx";
+import AddUser from "./components/AddUser.jsx";
+import AllBuildings from "./components/AllBuildings.jsx";
+import AllCategories from "./components/AllCategories.jsx";
+import AllDevices from "./components/AllDevices.jsx";
 
 function App() {
   return (
@@ -35,6 +42,13 @@ function App() {
             <Route element={<AllIssues />} path="allIssues" />
             <Route element={<StaffManagement />} path="staffManagement" />
             <Route element={<UserManagement />} path="userManagement" />
+            <Route element={<AddBuilding />} path="addBuilding" />
+            <Route element={<AddCategory />} path="addCategory" />
+            <Route element={<AddDevice />} path="addDevice" />
+            <Route element={<AddUser />} path="addUser" />
+            <Route element={<AllBuildings />} path="allBuildings" />
+            <Route element={<AllCategories />} path="allCategories" />
+            <Route element={<AllDevices />} path="allDevices" />
             <Route element={<AdminProfile />} path="profile" />
             <Route element={<Navigate replace to="/logout" />} path="logout" />
           </Route>

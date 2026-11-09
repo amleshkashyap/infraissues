@@ -9,10 +9,13 @@ import com.infra.infraissues.models.Issue;
 import com.infra.infraissues.repositories.AccountRepository;
 import com.infra.infraissues.services.DeviceService;
 import com.infra.infraissues.services.IssueService;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Objects;
 
 @RestController
 @RequestMapping("/api/v1/accounts/{accountId}/issues")
@@ -38,7 +41,16 @@ public class IssueController {
     }
 
     @GetMapping
-    public ResponseEntity<List<SortedIssuesDTO>> getDevices(@ModelAttribute("account") Account account) {
+    public ResponseEntity<Object> getIssues(
+            @ModelAttribute("account") Account account,
+            @RequestParam(required = false) Long createdBy,
+            @RequestParam(defaultValue = "0") Integer offset,
+            @RequestParam(defaultValue = "10") Integer limit
+    ) {
+        Pageable pageable = PageRequest.of(offset, limit);
+        if (!Objects.isNull(createdBy)) {
+            return ResponseEntity.ok(this.issueService.getUserIssues(createdBy, pageable));
+        }
         return ResponseEntity.ok(this.issueService.getTopIssues(account));
     }
 

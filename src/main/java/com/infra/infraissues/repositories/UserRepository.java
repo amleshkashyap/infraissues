@@ -7,6 +7,7 @@ import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import javax.swing.text.html.Option;
 import java.util.List;
 import java.util.Optional;
 
@@ -14,7 +15,7 @@ import java.util.Optional;
 public interface UserRepository extends CrudRepository<User, Integer> {
     Optional<User> findOneWithRolesByEmailIgnoreCase(String email);
     public List<User> findAllByAccountId(@Param("accountId") Integer accountId, Pageable pageable);
-    public User getReferenceById(Long id);
+    public Optional<User> getReferenceById(Long id);
     public boolean existsById(Long id);
     @Query(
             value = """

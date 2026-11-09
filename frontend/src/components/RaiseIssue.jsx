@@ -1,13 +1,18 @@
-import { useState } from 'react'
+import {useEffect, useState} from 'react'
 import { toast } from 'react-toastify'
 import style from './css/raise-issue.module.css'
+import {apiFetch} from "../api/Client.jsx";
+import {useOutletContext} from "react-router-dom";
 
 function RaiseIssue() {
+  const accountId = localStorage.getItem("accountId");
+  const { buildings } = useOutletContext()
   const [heading, setHeading] = useState('');
   const [building, setBuilding] = useState('');
   const [floor, setFloor] = useState('');
   const [details, setDetails] = useState('');
   const [device, setDevice] = useState('');
+  const [devices, setDevices] = useState('');
 
   function handleHeadingChange(event) {
     setHeading(event.target.value)
@@ -23,10 +28,32 @@ function RaiseIssue() {
 
   function handleFloorChange(event) {
     setFloor(event.target.value)
+    fetchDevices(building, floor)
   }
 
   function handleDeviceChange(event) {
     setDevice(event.target.value)
+  }
+
+  async function fetchDevices(buildingId, floor = null) {
+    let url = `/api/v1/accounts/${accountId}/devices?buildingId=${buildingId}`;
+    if (floor !== null) {
+      url += `&floor=${floor}`;
+    }
+    const response = await apiFetch(url, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      }
+    });
+
+    if (!response.ok) {
+      throw new Error("Failed To Get Devices");
+    }
+
+    let result = await response.json();
+
+    setDevices(result);
   }
   
   function handleSubmit(event) {
@@ -49,9 +76,9 @@ function RaiseIssue() {
       <form className={style.form} onSubmit={handleSubmit}>
 
         <div className={style.field}>
-          <label htmlFor="complaint-category">Building</label>
+          <label htmlFor="issue-building">Building</label>
           <select
-            id="complaint-category"
+            id="issue-building"
             onChange={handleBuildingChange}
             required
             value={building}
@@ -67,9 +94,9 @@ function RaiseIssue() {
         </div>
 
         <div className={style.field}>
-          <label htmlFor="complaint-category">Floor</label>
+          <label htmlFor="issue-floor">Floor</label>
           <select
-              id="complaint-category"
+              id="issue-floor"
               onChange={handleFloorChange}
               required
               value={floor}
@@ -85,9 +112,9 @@ function RaiseIssue() {
         </div>
 
         <div className={style.field}>
-          <label htmlFor="complaint-category">Device</label>
+          <label htmlFor="issue-device">Device</label>
           <select
-              id="complaint-category"
+              id="issue-device"
               onChange={handleDeviceChange}
               required
               value={device}
@@ -103,9 +130,9 @@ function RaiseIssue() {
         </div>
 
         <div className={style.field}>
-          <label htmlFor="complaint-subject">Subject</label>
+          <label htmlFor="issue-subject">Subject</label>
           <input
-              id="complaint-subject"
+              id="issue-subject"
               onChange={handleHeadingChange}
               placeholder="Briefly describe your issue"
               required
@@ -114,9 +141,9 @@ function RaiseIssue() {
         </div>
 
         <div className={style.field}>
-          <label htmlFor="complaint-description">Details</label>
+          <label htmlFor="issue-details">Details</label>
           <textarea
-            id="complaint-description"
+            id="issue-details"
             onChange={handleDetailsChange}
             placeholder="Add details that will help us understand the issue"
             required

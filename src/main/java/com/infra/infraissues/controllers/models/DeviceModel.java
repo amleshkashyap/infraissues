@@ -8,11 +8,13 @@ import lombok.Data;
 @AllArgsConstructor
 public class DeviceModel {
     @NotNull
-    private Integer buildingId;
+    private String name;
     @NotNull
-    private Integer categoryId;
+    private String description;
+    @NotNull
+    private Integer buildingId;
     @NotNull
     private Integer floor;
     @NotNull
-    private String name;
+    private Integer categoryId;
 }

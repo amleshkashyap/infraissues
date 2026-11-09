@@ -47,7 +47,7 @@ public class UserService {
         return userDetails;
     }
 
-    public User getReferenceById(Long id) {
+    public Optional<User> getReferenceById(Long id) {
         return this.userRepository.getReferenceById(id);
     }
 
@@ -102,9 +102,13 @@ public class UserService {
     }
 
     public Profile createUserProfile(Long userId, Boolean emailNotifications) {
+        User user = this.userRepository.getReferenceById(userId).orElse(null);
+        if (Objects.isNull(user)) {
+            throw new ResourceNotFoundException("Invalid User");
+        }
         Profile profile = new Profile();
         profile.setEmailNotifications(emailNotifications);
-        profile.setUser(this.userRepository.getReferenceById(userId));
+        profile.setUser(user);
         return this.profileRepository.save(profile);
     }
 }

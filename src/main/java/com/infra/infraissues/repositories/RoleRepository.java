@@ -16,4 +16,5 @@ public interface RoleRepository extends CrudRepository<Role, Integer> {
     )
     public int countRolesByName(@Param("name") String name);
     Optional<Role> findByName(String name);
+    Optional<Role> getReferenceByName(String name);
 }

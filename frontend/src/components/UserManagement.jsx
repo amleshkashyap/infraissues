@@ -1,5 +1,5 @@
 import { useOutletContext } from 'react-router-dom'
-import style from './css/staff-management.module.css'
+import style from './css/user-management.module.css'
 
 function UserManagement() {
   const { users, issues } = useOutletContext()

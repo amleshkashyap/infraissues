@@ -17,6 +17,7 @@ public interface DeviceRepository extends CrudRepository<Device, Long> {
     public Device getReferenceById(Long id);
     public List<Device> findAllByCategoryId(@Param("categoryId") Integer categoryId, Pageable pageable);
     public List<Device> findAllByBuildingId(@Param("buildingId") Integer buildingId, Pageable pageable);
+    public List<Device> findAllByBuildingIdAndFloor(@Param("buildingId") Integer buildingId, @Param("floor") int floor, Pageable pageable);
 
     @Query(
             value = """

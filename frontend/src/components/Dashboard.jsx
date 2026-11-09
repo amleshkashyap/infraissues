@@ -19,6 +19,10 @@ function Dashboard({ role }) {
   const [issues, setIssues] = useState([]);
   const [staff, setStaff] = useState([]);
   const [users, setUsers] = useState([]);
+  const [buildings, setBuildings] = useState([]);
+  const [categories, setCategories] = useState([]);
+  const [devices, setDevices] = useState([]);
+
 
   const [profile, setProfile] = useState({
     name: `${role.charAt(0).toUpperCase()}${role.slice(1)} Member`,
@@ -60,6 +64,40 @@ function Dashboard({ role }) {
     setStaff(result);
   }
 
+  async function fetchBuildings() {
+    const response = await apiFetch(`/api/v1/accounts/${accountId}/buildings`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      }
+    });
+
+    if (!response.ok) {
+      throw new Error("Failed To Get Buildings");
+    }
+
+    let result = await response.json();
+
+    setBuildings(result);
+  }
+
+  async function fetchCategories() {
+    const response = await apiFetch(`/api/v1/accounts/${accountId}/categories`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      }
+    });
+
+    if (!response.ok) {
+      throw new Error("Failed To Get Categories");
+    }
+
+    let result = await response.json();
+
+    setCategories(result);
+  }
+
   async function fetchUsers() {
     const response = await apiFetch(`/api/v1/accounts/${accountId}/users`, {
       method: "GET",
@@ -77,12 +115,41 @@ function Dashboard({ role }) {
     setUsers(result);
   }
 
+  async function fetchDevices() {
+    const response = await apiFetch(`/api/v1/accounts/${accountId}/devices`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      }
+    });
+
+    if (!response.ok) {
+      throw new Error("Failed To Get Devices");
+    }
+
+    let result = await response.json();
+
+    setDevices(result);
+  }
+
   useEffect(() => {
     fetchStaff();
   }, [page, accountId]);
 
   useEffect(() => {
     fetchUsers();
+  }, [page, accountId]);
+
+  useEffect(() => {
+    fetchBuildings();
+  }, [page, accountId]);
+
+  useEffect(() => {
+    fetchCategories();
+  }, [page, accountId]);
+
+  useEffect(() => {
+    fetchDevices();
   }, [page, accountId]);
 
   useEffect(() => {
@@ -154,11 +221,18 @@ function Dashboard({ role }) {
               staff,
               profile,
               users,
+              buildings,
+              categories,
+              devices,
               onAssignIssue: handleAssignIssue,
               onAcceptIssue: handleAcceptIssue,
               onRejectIssue: handleRejectIssue,
               onResolveIssue: handleResolveIssue,
               onUpdateProfile: handleUpdateProfile,
+              onCreateCategory: fetchCategories,
+              onCreateBuilding: fetchBuildings,
+              onCreateDevice: fetchDevices,
+              onCreateUser: fetchUsers
             }}
         />
       </Content>

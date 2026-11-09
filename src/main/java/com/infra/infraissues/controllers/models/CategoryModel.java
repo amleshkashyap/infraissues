@@ -9,4 +9,6 @@ import lombok.Data;
 public class CategoryModel {
     @NotNull
     private String name;
+    @NotNull
+    private String description;
 }

@@ -20,7 +20,7 @@ import java.util.stream.Collectors;
 
 @Service
 public class SecurityService {
-    private static final long tokenValidityMilliSeconds = 1000 * 60 * 120;
+    private static final long tokenValidityMilliSeconds = 1000 * 60 * 1200;
     public static final SignatureAlgorithm JWT_ALGORITHM = SignatureAlgorithm.HS256;
     private static final String SECRET = "5367566859703373367639792F423F452848284D6251655468576D5A71347437";
     private static final String JWT_KEY = "ZGUyYmI3ZjQ2NGUyYjk2ZDU4NTgwZGRlMDA4Y2Q2ZDBkYTljNmE1YjFlZjRhYTQ5ZmNhYjUyYjJkZGEyYzM5MTAzY2JkNGRmMGU0MjgyYmViMzY5MDE5MWZhODA4ZTY0ZDg5ZjNhNjMzNjM4Yjk2ZmYwZWE1Yzc5YjY2NjA4MDg";

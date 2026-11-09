@@ -17,6 +17,9 @@ public class Category implements Serializable {
     @Column(unique = true)
     private String name;
 
+    @Column
+    private String description;
+
     @Column(name = "account_id", insertable = false, updatable = false)
     private Integer accountId;
 

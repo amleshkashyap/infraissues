@@ -53,6 +53,13 @@ function Sidebar({ role }) {
     { label: 'Staff Management', path: `${dashboardPath}/staffManagement`, icon: '♙' },
     { label: 'User Management', path: `${dashboardPath}/userManagement`, icon: '♙' },
     { label: 'Profile', path: `${dashboardPath}/profile`, icon: '○' },
+    { label: 'Add Building', path: `${dashboardPath}/addBuilding`, icon: '+' },
+    { label: 'All Buildings', path: `${dashboardPath}/allBuildings`, icon: '≡' },
+    { label: 'Add Category', path: `${dashboardPath}/addCategory`, icon: '+' },
+    { label: 'All Categories', path: `${dashboardPath}/allCategories`, icon: '≡' },
+    { label: 'Add Device', path: `${dashboardPath}/addDevice`, icon: '+' },
+    { label: 'All Devices', path: `${dashboardPath}/allDevices`, icon: '≡' },
+    { label: 'Add User', path: `${dashboardPath}/addUser`, icon: '+' },
     { label: 'Logout', path: '/logout', icon: '↪' },
   ]
 

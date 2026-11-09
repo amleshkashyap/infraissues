@@ -2,6 +2,7 @@ package com.infra.infraissues.repositories;
 
 import com.infra.infraissues.controllers.dto.SortedIssuesDTO;
 import com.infra.infraissues.models.Issue;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.repository.query.Param;
@@ -76,4 +77,25 @@ public interface IssueRepository extends CrudRepository<Issue, Long> {
             nativeQuery = true
     )
     public int checkIfIssueInAccount(@Param("id") Long id, @Param("accountId") Integer accountId);
+
+    @Query(
+            value = """
+                SELECT *
+                FROM issues iss
+                INNER JOIN (
+                   SELECT
+                      issue_id,
+                      status,
+                      created_at,
+                      ROW_NUMBER() OVER (PARTITION BY issue_id ORDER BY created_at DESC) as rn
+                  FROM issue_statuses is1
+                  WHERE is1.status != 'CLOSED'
+              ) as ist
+              ON iss.id = ist.issue_id
+              WHERE iss.created_by = :createdBy
+              AND ist.rn = 1
+            """,
+            nativeQuery = true
+    )
+    public List<Issue> getUserIssues(@Param("createdBy") Long createdBy, Pageable pageable);
 }
