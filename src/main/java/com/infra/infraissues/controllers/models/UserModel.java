@@ -10,13 +10,18 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class UserModel {
     @NotNull
-    private String email;
-    @NotNull
     private String firstName;
+
     private String lastName;
+
+    @NotNull
+    private String email;
+
     @NotNull
     private String password;
+
     @NotNull
     private String roleName;
+
     private String mobileNumber;
 }

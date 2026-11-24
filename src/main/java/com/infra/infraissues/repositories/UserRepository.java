@@ -1,22 +1,22 @@
 package com.infra.infraissues.repositories;
 
 import com.infra.infraissues.models.User;
+import org.jspecify.annotations.NonNull;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
-import javax.swing.text.html.Option;
 import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface UserRepository extends CrudRepository<User, Integer> {
+public interface UserRepository extends CrudRepository<User, Long> {
     Optional<User> findOneWithRolesByEmailIgnoreCase(String email);
     public List<User> findAllByAccountId(@Param("accountId") Integer accountId, Pageable pageable);
     public Optional<User> getReferenceById(Long id);
-    public boolean existsById(Long id);
+    public boolean existsById(@NonNull Long id);
     @Query(
             value = """
                         SELECT u.*

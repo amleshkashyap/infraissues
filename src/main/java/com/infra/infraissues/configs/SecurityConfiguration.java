@@ -33,6 +33,7 @@ public class SecurityConfiguration {
                 .authorizeHttpRequests(authz ->
                                 authz
                                         .requestMatchers("/api/v1/auth/login").permitAll()
+                                        .requestMatchers("/ws/updates").permitAll()
                                         .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
                                         .requestMatchers("/api/v1/accounts/{accountId}/users/{id}").authenticated()
                                         .requestMatchers("/api/v1/**").hasAuthority("ROLE_ADMIN")

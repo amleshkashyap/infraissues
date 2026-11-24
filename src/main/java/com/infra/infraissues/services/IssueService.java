@@ -64,7 +64,7 @@ public class IssueService {
         if (this.deviceRepository.checkIfDeviceInAccount(issueModel.getDeviceId(), account.getId()) == 0) {
             throw new RuntimeException("Invalid Device ID Provided");
         }
-        this.priorityRepository.upsertCounterByDeviceId(issueModel.getDeviceId());
+        this.priorityRepository.upsertCountByDeviceId(issueModel.getDeviceId());
         long time = Instant.now().toEpochMilli();
         User user = this.userService.getReferenceById(issueModel.getUserId()).orElse(null);
         if (Objects.isNull(user)) {
@@ -97,7 +97,7 @@ public class IssueService {
     public Issue updateIssueStatus(Issue issue, Account account, IssueStates status) {
         // once the issue status moves to CLOSED, reduce the priority count
         if (status.toString().equals("CLOSED")) {
-            this.priorityRepository.decreaseCounterByDeviceId(issue.getDeviceId());
+            this.priorityRepository.decreaseCountByDeviceId(issue.getDeviceId());
         }
         IssueStatus issueStatus = new IssueStatus();
         issueStatus.setStatus(status.toString());
@@ -105,6 +105,16 @@ public class IssueService {
         issueStatus.setCreatedAt(Instant.now().toEpochMilli());
         this.issueStatusRepository.save(issueStatus);
         return issue;
+    }
+
+    public Issue updateAssignedTo(Long id, IssueModel issueModel, Account account) {
+        Issue issue = this.getIssueById(id, account);
+        User user = this.userService.getUserById(issueModel.getAssignedTo()).orElse(null);
+        if (Objects.isNull(user)) {
+            throw new ResourceNotFoundException("Invalid User Assignment");
+        }
+        issue.setAssignedTo(user);
+        return this.issueRepository.save(issue);
     }
 
     @Transactional

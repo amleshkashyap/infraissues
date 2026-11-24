@@ -15,13 +15,13 @@ public interface IssueRepository extends CrudRepository<Issue, Long> {
     @Query(
             value = """
             SELECT
-              p.count as count,
-              t.device_id as device_id,
-              t.status as status,
-              t.heading as heading,
               t.issue_id as id,
+              t.device_id as device_id,
+              t.heading as heading,
               t.created_on as created_on,
-              t.last_updated_on as last_updated_on
+              t.last_updated_on as last_updated_on,
+              t.status as status,
+              p.count as count
             FROM priorities p
             INNER JOIN
               (WITH RankedIssues AS (
@@ -45,7 +45,7 @@ public interface IssueRepository extends CrudRepository<Issue, Long> {
               WHERE ri.rn = 1
               )
             AS t
-            ON t.device_id = p.id
+            ON t.device_id = p.device_id
             WHERE t.device_id IN (
               SELECT d.id
               FROM devices d

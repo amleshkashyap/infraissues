@@ -58,5 +58,6 @@ public class User implements Serializable {
         this.password = passwordEncoder.encode(userModel.getPassword());
         this.account = account;
         this.role = role;
+        this.mobileNumber = userModel.getMobileNumber();
     }
 }

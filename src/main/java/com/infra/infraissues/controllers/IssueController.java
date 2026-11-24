@@ -1,11 +1,15 @@
 package com.infra.infraissues.controllers;
 
 import com.infra.infraissues.controllers.dto.SortedIssuesDTO;
+import com.infra.infraissues.controllers.dto.UserDTO;
 import com.infra.infraissues.controllers.models.DeviceModel;
 import com.infra.infraissues.controllers.models.IssueModel;
+import com.infra.infraissues.controllers.models.UserModel;
+import com.infra.infraissues.exceptions.ResourceNotFoundException;
 import com.infra.infraissues.models.Account;
 import com.infra.infraissues.models.Device;
 import com.infra.infraissues.models.Issue;
+import com.infra.infraissues.models.User;
 import com.infra.infraissues.repositories.AccountRepository;
 import com.infra.infraissues.services.DeviceService;
 import com.infra.infraissues.services.IssueService;
@@ -68,5 +72,14 @@ public class IssueController {
             @ModelAttribute("account") Account account
     ) {
         return ResponseEntity.ok(this.issueService.createIssue(issueModel, account));
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<Issue> patchIssue(
+            @PathVariable Long id,
+            @ModelAttribute("account") Account account,
+            @RequestBody IssueModel issueModel
+    ) {
+        return ResponseEntity.ok(this.issueService.updateAssignedTo(id, issueModel, account));
     }
 }

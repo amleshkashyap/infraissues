@@ -61,7 +61,7 @@ public class UserService {
         return this.buildUserDetails(users);
     }
 
-    public Optional<User> getUserById(Integer userId) {
+    public Optional<User> getUserById(Long userId) {
         return this.userRepository.findById(userId);
     }
 
@@ -69,7 +69,7 @@ public class UserService {
         return this.userRepository.findFirstAdminForAccount(accountId);
     }
 
-    public UserDTO getUserDTOById(Integer userId) {
+    public UserDTO getUserDTOById(Long userId) {
         Optional<User> user = this.userRepository.findById(userId);
         if (user.isEmpty()) {
             throw new ResourceNotFoundException("User Not Found");
@@ -93,7 +93,7 @@ public class UserService {
         return new UserDTO(storedUser);
     }
 
-    public Profile getUserProfile(Integer userId, Account account) {
+    public Profile getUserProfile(Long userId, Account account) {
         Profile profile = this.profileRepository.getProfileByUserAndAccount(userId, account.getId()).orElse(null);
         if (Objects.isNull(profile)) {
             throw new ResourceNotFoundException("Profile Not Found");

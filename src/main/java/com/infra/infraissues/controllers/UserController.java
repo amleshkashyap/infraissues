@@ -56,7 +56,7 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<UserDTO> getUser(@PathVariable Integer id) {
+    public ResponseEntity<UserDTO> getUser(@PathVariable Long id) {
         return ResponseEntity.ok(this.userService.getUserDTOById(id));
     }
 
@@ -70,12 +70,13 @@ public class UserController {
 
     @PatchMapping("/{id}")
     public ResponseEntity<UserDTO> patchUser(
-            @PathVariable Integer id,
-            @RequestParam(required = false) String firstName,
-            @RequestParam(required = false) String lastName,
-            @RequestParam(required = false) String mobileNumber
+            @PathVariable Long id,
+            @RequestBody UserModel userModel
     ) {
         User user = this.userService.getUserById(id).orElse(null);
+        String firstName = userModel.getFirstName();
+        String lastName = userModel.getLastName();
+        String mobileNumber = userModel.getMobileNumber();
         if (Objects.isNull(user)) {
             throw new ResourceNotFoundException("User Not Found");
         }

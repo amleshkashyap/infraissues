@@ -9,12 +9,16 @@ import lombok.Data;
 public class DeviceModel {
     @NotNull
     private String name;
+
     @NotNull
     private String description;
+
     @NotNull
     private Integer buildingId;
+
     @NotNull
     private Integer floor;
+
     @NotNull
     private Integer categoryId;
 }

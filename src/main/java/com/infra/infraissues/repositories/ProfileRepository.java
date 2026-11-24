@@ -20,5 +20,5 @@ public interface ProfileRepository extends CrudRepository<Profile, Integer> {
                     """,
             nativeQuery = true
     )
-    public Optional<Profile> getProfileByUserAndAccount(@Param("userId") Integer userId, @Param("accountId") Integer accountId);
+    public Optional<Profile> getProfileByUserAndAccount(@Param("userId") Long userId, @Param("accountId") Integer accountId);
 }

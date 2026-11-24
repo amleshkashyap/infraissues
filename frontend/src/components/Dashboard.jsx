@@ -2,16 +2,13 @@ import {useEffect, useState} from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import Content from './Content.jsx'
-import { DEMO_USER_ID_KEY } from './session.js'
 import Sidebar from './Sidebar.jsx'
 import style from './css/dashboard.module.css'
-import {apiFetch} from "../api/Client.jsx";
-
-const PAGE_SIZE = 10;
+import { apiFetch } from "../api/Client.jsx";
+import { Client } from '@stomp/stompjs';
 
 
 function Dashboard({ role }) {
-  const location = useLocation()
   const userId = localStorage.getItem("userId");
   const accountId = localStorage.getItem("accountId");
 
@@ -22,6 +19,7 @@ function Dashboard({ role }) {
   const [buildings, setBuildings] = useState([]);
   const [categories, setCategories] = useState([]);
   const [devices, setDevices] = useState([]);
+  const [connectionStatus, setConnectionStatus] = useState('Connecting…');
 
 
   const [profile, setProfile] = useState({
@@ -156,6 +154,72 @@ function Dashboard({ role }) {
     fetchIssues();
   }, [page, accountId]);
 
+
+  useEffect(() => {
+    const jwt = localStorage.getItem('jwt');
+
+    if (!jwt) {
+      setConnectionStatus('Not authenticated');
+      return;
+    }
+
+    const client = new Client({
+      brokerURL: 'ws://localhost:7002/ws/updates',
+      connectHeaders: {
+        Authorization: `Bearer ${jwt}`,
+      },
+      reconnectDelay: 5000,
+
+      onConnect: () => {
+        setConnectionStatus('Connected');
+
+        // Re-subscribe after every connection or reconnection.
+        client.subscribe('/user/queue/notifications', (frame) => {
+          try {
+            const message = JSON.parse(frame.body);
+            toast.info(message.message ?? frame.body);
+          } catch {
+            toast.info(frame.body);
+          }
+        });
+
+        // Ask Spring to send the authentication confirmation after subscribing.
+        client.publish({
+          destination: '/app/ready',
+          body: '',
+        });
+
+        // Listen for scheduled broadcasts too.
+        client.subscribe('/topic/ping', (frame) => {
+          const ping = JSON.parse(frame.body);
+          toast.info(ping.pingId);
+
+          client.publish({
+            destination: '/app/pong',
+            body: JSON.stringify({ pingId: ping.pingId }),
+          });
+        });
+      },
+
+      onStompError: (frame) => {
+        setConnectionStatus('STOMP error');
+        console.error('STOMP error:', frame.headers.message, frame.body);
+      },
+
+      onWebSocketClose: (event) => {
+        setConnectionStatus('Disconnected');
+        console.log('WebSocket closed:', event.code, event.reason);
+      },
+    });
+
+    client.activate();
+
+    return () => {
+      // Stops the connection and any automatic reconnect attempts.
+      void client.deactivate();
+    };
+  }, []);
+
   function handleAssignIssue(issueId, staffId) {
     setIssues((currentIssues) =>
       currentIssues.map((issue) =>
@@ -224,6 +288,7 @@ function Dashboard({ role }) {
               buildings,
               categories,
               devices,
+              setDevices,
               onAssignIssue: handleAssignIssue,
               onAcceptIssue: handleAcceptIssue,
               onRejectIssue: handleRejectIssue,

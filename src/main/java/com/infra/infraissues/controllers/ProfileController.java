@@ -44,7 +44,7 @@ public class ProfileController {
 
     @GetMapping
     public ResponseEntity<Profile> getProfile(
-            @PathVariable Integer userId,
+            @PathVariable Long userId,
             @ModelAttribute("account") Account account
     ) {
         return ResponseEntity.ok(this.userService.getUserProfile(userId, account));

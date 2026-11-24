@@ -70,6 +70,7 @@ public class CategoryController {
         Category category = new Category();
         category.setAccount(account);
         category.setName(categoryModel.getName());
+        category.setDescription(categoryModel.getDescription());
         return ResponseEntity.ok(this.categoryRepository.save(category));
     }
 }

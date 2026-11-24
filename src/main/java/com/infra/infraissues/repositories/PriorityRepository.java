@@ -18,18 +18,18 @@ public interface PriorityRepository extends CrudRepository<Priority, Long> {
     @Transactional
     @Query(
             value = """
-            INSERT INTO priorities (device_id, counter)
+            INSERT INTO priorities (device_id, count)
             VALUES (:deviceId, 1)
-            ON DUPLICATE KEY UPDATE counter = counter + 1
+            ON DUPLICATE KEY UPDATE count = count + 1
             """,
             nativeQuery = true)
-    void upsertCounterByDeviceId(@Param("deviceId") Long deviceId);
+    void upsertCountByDeviceId(@Param("deviceId") Long deviceId);
 
     @Modifying
     @Transactional
     @Query(
-            value = "UPDATE priorities p SET p.counter = p.counter - 1 WHERE p.device_id = :deviceId",
+            value = "UPDATE priorities p SET p.count = p.count - 1 WHERE p.device_id = :deviceId",
             nativeQuery = true
     )
-    void decreaseCounterByDeviceId(@Param("deviceId") Long deviceId);
+    void decreaseCountByDeviceId(@Param("deviceId") Long deviceId);
 }

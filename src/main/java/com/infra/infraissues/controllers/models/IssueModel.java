@@ -9,10 +9,15 @@ import lombok.Data;
 public class IssueModel {
     @NotNull
     private Long deviceId;
+
     @NotNull
     private Long userId;
+
     @NotNull
     private String heading;
+
     @NotNull
     private String details;
+
+    private Long assignedTo;
 }

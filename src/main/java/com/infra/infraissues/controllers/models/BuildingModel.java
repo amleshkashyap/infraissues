@@ -9,7 +9,9 @@ import lombok.Data;
 public class BuildingModel {
     @NotNull
     private String name;
+
     private String description;
+
     @NotNull
     private Integer floors;
 }
