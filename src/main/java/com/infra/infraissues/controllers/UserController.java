@@ -6,8 +6,8 @@ import com.infra.infraissues.exceptions.ResourceNotFoundException;
 import com.infra.infraissues.models.Account;
 import com.infra.infraissues.models.User;
 import com.infra.infraissues.repositories.AccountRepository;
+import com.infra.infraissues.services.GmailNotificationService;
 import com.infra.infraissues.services.UserService;
-import org.hibernate.query.QueryParameter;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
@@ -21,13 +21,16 @@ import java.util.Objects;
 public class UserController {
     private final UserService userService;
     private final AccountRepository accountRepository;
+    private final GmailNotificationService gmailNotificationService;
 
     public UserController(
             UserService userService,
-            AccountRepository accountRepository
+            AccountRepository accountRepository,
+            GmailNotificationService gmailNotificationService
     ) {
         this.userService = userService;
         this.accountRepository = accountRepository;
+        this.gmailNotificationService = gmailNotificationService;
     }
 
     @ModelAttribute("account")
@@ -90,5 +93,18 @@ public class UserController {
             user.setMobileNumber(mobileNumber);
         }
         return ResponseEntity.ok(this.userService.saveUser(user));
+    }
+
+    @GetMapping("/sendEmail")
+    public ResponseEntity<String> sendEmail() {
+        String fromEmail = "kashyapamlesh@gmail.com";
+        String toEmail = "kashyapamlesh@gmail.com";
+        try {
+            this.gmailNotificationService.sendEmail(fromEmail, toEmail);
+        } catch (Exception ex) {
+            System.out.println(ex.getMessage());
+            return ResponseEntity.internalServerError().build();
+        }
+        return ResponseEntity.ok("Sent");
     }
 }
