@@ -5,7 +5,9 @@ import com.infra.infraissues.controllers.models.IssueModel;
 import com.infra.infraissues.exceptions.ResourceNotFoundException;
 import com.infra.infraissues.models.*;
 import com.infra.infraissues.repositories.*;
+import com.infra.infraissues.websocket.WebSocketBroadcasterService;
 import jakarta.transaction.Transactional;
+import org.jobrunr.scheduling.JobScheduler;
 import org.springframework.data.domain.Pageable;
 import org.springframework.statemachine.config.StateMachineFactory;
 import org.springframework.statemachine.transition.Transition;
@@ -25,6 +27,9 @@ public class IssueService {
     private final DeviceRepository deviceRepository;
     private final AssignmentHistoryRepository assignmentHistoryRepository;
     private final StateMachineFactory<IssueStates, IssueEvents> stateMachineFactory;
+    private final JobScheduler jobScheduler;
+    private final GmailNotificationService gmailNotificationService;
+    private final WebSocketBroadcasterService webSocketBroadcasterService;
 
     public IssueService(
             IssueRepository issueRepository,
@@ -33,7 +38,10 @@ public class IssueService {
             UserService userService,
             DeviceRepository deviceRepository,
             AssignmentHistoryRepository assignmentHistoryRepository,
-            StateMachineFactory<IssueStates, IssueEvents> stateMachineFactory
+            StateMachineFactory<IssueStates, IssueEvents> stateMachineFactory,
+            JobScheduler jobScheduler,
+            GmailNotificationService gmailNotificationService,
+            WebSocketBroadcasterService webSocketBroadcasterService
     ) {
         this.issueRepository = issueRepository;
         this.issueStatusRepository = issueStatusRepository;
@@ -42,6 +50,9 @@ public class IssueService {
         this.deviceRepository = deviceRepository;
         this.assignmentHistoryRepository = assignmentHistoryRepository;
         this.stateMachineFactory = stateMachineFactory;
+        this.jobScheduler = jobScheduler;
+        this.gmailNotificationService = gmailNotificationService;
+        this.webSocketBroadcasterService = webSocketBroadcasterService;
     }
 
     public Issue getIssueById(Long id, Account account) {
@@ -107,14 +118,25 @@ public class IssueService {
         return issue;
     }
 
-    public Issue updateAssignedTo(Long id, IssueModel issueModel, Account account) {
+    public Issue updateAssignedTo(
+            Long id,
+            IssueModel issueModel,
+            Account account,
+            CurrentPrincipal currentPrincipal
+    ) {
         Issue issue = this.getIssueById(id, account);
         User user = this.userService.getUserById(issueModel.getAssignedTo()).orElse(null);
         if (Objects.isNull(user)) {
             throw new ResourceNotFoundException("Invalid User Assignment");
         }
         issue.setAssignedTo(user);
-        return this.issueRepository.save(issue);
+        issue = this.issueRepository.save(issue);
+        String message = "An issue has been assigned to you, kindly check!";
+        String fromEmail = "kashyapamlesh@gmail.com";
+        String toEmail = "kashyapamlesh@gmail.com";
+        this.jobScheduler.enqueue(() -> this.webSocketBroadcasterService.sendMessageToSubscriber(user.getEmail(), message));
+        this.jobScheduler.enqueue(() -> this.gmailNotificationService.sendEmail(fromEmail, toEmail));
+        return issue;
     }
 
     @Transactional

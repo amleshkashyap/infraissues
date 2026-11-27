@@ -1,24 +1,18 @@
 package com.infra.infraissues.controllers;
 
-import com.infra.infraissues.controllers.dto.SortedIssuesDTO;
-import com.infra.infraissues.controllers.dto.UserDTO;
-import com.infra.infraissues.controllers.models.DeviceModel;
 import com.infra.infraissues.controllers.models.IssueModel;
-import com.infra.infraissues.controllers.models.UserModel;
-import com.infra.infraissues.exceptions.ResourceNotFoundException;
 import com.infra.infraissues.models.Account;
-import com.infra.infraissues.models.Device;
+import com.infra.infraissues.models.CurrentPrincipal;
 import com.infra.infraissues.models.Issue;
-import com.infra.infraissues.models.User;
 import com.infra.infraissues.repositories.AccountRepository;
-import com.infra.infraissues.services.DeviceService;
 import com.infra.infraissues.services.IssueService;
+import jakarta.validation.Valid;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 import java.util.Objects;
 
 @RestController
@@ -68,7 +62,7 @@ public class IssueController {
 
     @PostMapping
     public ResponseEntity<Issue> createIssue(
-            @RequestBody IssueModel issueModel,
+            @Valid @RequestBody IssueModel issueModel,
             @ModelAttribute("account") Account account
     ) {
         return ResponseEntity.ok(this.issueService.createIssue(issueModel, account));
@@ -78,8 +72,9 @@ public class IssueController {
     public ResponseEntity<Issue> patchIssue(
             @PathVariable Long id,
             @ModelAttribute("account") Account account,
-            @RequestBody IssueModel issueModel
-    ) {
-        return ResponseEntity.ok(this.issueService.updateAssignedTo(id, issueModel, account));
+            @RequestBody IssueModel issueModel,
+            @AuthenticationPrincipal CurrentPrincipal currentPrincipal
+            ) {
+        return ResponseEntity.ok(this.issueService.updateAssignedTo(id, issueModel, account, currentPrincipal));
     }
 }

@@ -10,6 +10,7 @@ import com.infra.infraissues.repositories.AccountRepository;
 import com.infra.infraissues.repositories.BuildingRepository;
 import com.infra.infraissues.repositories.DeviceRepository;
 import com.infra.infraissues.services.DeviceService;
+import jakarta.validation.Valid;
 import org.apache.coyote.BadRequestException;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -81,7 +82,7 @@ public class DeviceController {
 
     @PostMapping
     public ResponseEntity<Device> createDevice(
-            @RequestBody DeviceModel deviceModel,
+            @Valid @RequestBody DeviceModel deviceModel,
             @ModelAttribute("account") Account account
     ) {
         return ResponseEntity.ok(this.deviceService.createDevice(deviceModel, account));

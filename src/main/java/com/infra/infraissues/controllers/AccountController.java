@@ -3,6 +3,7 @@ package com.infra.infraissues.controllers;
 import com.infra.infraissues.exceptions.ResourceNotFoundException;
 import com.infra.infraissues.models.Account;
 import com.infra.infraissues.repositories.AccountRepository;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tools.jackson.databind.ser.jdk.ObjectArraySerializer;
@@ -33,7 +34,7 @@ public class AccountController {
     }
 
     @PostMapping
-    public ResponseEntity<Account> createAccount(@RequestBody Account account) {
+    public ResponseEntity<Account> createAccount(@Valid @RequestBody Account account) {
         account = this.accountRepository.save(account);
         return ResponseEntity.ok(account);
     }

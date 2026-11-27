@@ -11,6 +11,7 @@ import com.infra.infraissues.repositories.BuildingRepository;
 import com.infra.infraissues.repositories.ProfileRepository;
 import com.infra.infraissues.repositories.UserRepository;
 import com.infra.infraissues.services.UserService;
+import jakarta.validation.Valid;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
@@ -52,7 +53,7 @@ public class ProfileController {
 
     @PostMapping
     public ResponseEntity<Profile> createProfile(
-            @RequestBody ProfileModel profileModel,
+            @Valid @RequestBody ProfileModel profileModel,
             @PathVariable Long userId
     ) {
         return ResponseEntity.ok(this.userService.createUserProfile(userId, profileModel.getEmailNotifications()));

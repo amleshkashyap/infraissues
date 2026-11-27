@@ -35,6 +35,7 @@ dependencies {
     implementation 'com.google.apis:google-api-services-gmail:v1-rev20220404-2.0.0'
     implementation 'com.sun.mail:javax.mail:1.6.2'
     implementation 'org.springframework.boot:spring-boot-starter-mail'
+    implementation 'org.jobrunr:jobrunr-spring-boot-4-starter:9.0.5'
     implementation 'org.springframework.statemachine:spring-statemachine-core:4.0.0'
     compileOnly 'org.projectlombok:lombok'
     runtimeOnly 'com.mysql:mysql-connector-j'

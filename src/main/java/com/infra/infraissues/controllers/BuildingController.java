@@ -6,6 +6,7 @@ import com.infra.infraissues.models.Account;
 import com.infra.infraissues.models.Building;
 import com.infra.infraissues.repositories.AccountRepository;
 import com.infra.infraissues.repositories.BuildingRepository;
+import jakarta.validation.Valid;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
@@ -64,7 +65,7 @@ public class BuildingController {
 
     @PostMapping
     public ResponseEntity<Building> createBuilding(
-            @RequestBody BuildingModel buildingModel,
+            @Valid @RequestBody BuildingModel buildingModel,
             @ModelAttribute("account") Account account
     ) {
         Building building = new Building();

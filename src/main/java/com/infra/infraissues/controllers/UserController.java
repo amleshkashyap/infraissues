@@ -8,6 +8,7 @@ import com.infra.infraissues.models.User;
 import com.infra.infraissues.repositories.AccountRepository;
 import com.infra.infraissues.services.GmailNotificationService;
 import com.infra.infraissues.services.UserService;
+import jakarta.validation.Valid;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
@@ -66,7 +67,7 @@ public class UserController {
     @PostMapping
     public ResponseEntity<UserDTO> createUser(
             @ModelAttribute("account") Account account,
-            @RequestBody UserModel userModel
+            @Valid @RequestBody UserModel userModel
     ) {
         return ResponseEntity.ok(this.userService.createUser(userModel, account));
     }

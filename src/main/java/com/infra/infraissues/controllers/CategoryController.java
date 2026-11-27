@@ -9,6 +9,7 @@ import com.infra.infraissues.models.Category;
 import com.infra.infraissues.repositories.AccountRepository;
 import com.infra.infraissues.repositories.BuildingRepository;
 import com.infra.infraissues.repositories.CategoryRepository;
+import jakarta.validation.Valid;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
@@ -64,7 +65,7 @@ public class CategoryController {
 
     @PostMapping
     public ResponseEntity<Category> createCategory(
-            @RequestBody CategoryModel categoryModel,
+            @Valid @RequestBody CategoryModel categoryModel,
             @ModelAttribute("account") Account account
     ) {
         Category category = new Category();
