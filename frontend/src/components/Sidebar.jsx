@@ -14,10 +14,10 @@ function Sidebar({ role }) {
       dashboardPath = '/staffDashboard';
       break;
     case "ROLE_STUDENT":
-      dashboardPath = '/simpleDashboard';
+      dashboardPath = '/studentDashboard';
       break;
     case "ROLE_FACULTY":
-      dashboardPath = '/simpleDashboard';
+      dashboardPath = '/facultyDashboard';
       break;
     default:
       dashboardPath = '/simpleDashboard';
@@ -25,14 +25,12 @@ function Sidebar({ role }) {
   }
 
   const studentLinks = [
-    { label: 'Raise Issue', path: `${dashboardPath}/raiseIssue`, icon: '+' },
     { label: 'My Complaints', path: `${dashboardPath}/myIssues`, icon: '≡' },
     { label: 'Profile', path: `${dashboardPath}/profile`, icon: '○' },
     { label: 'Logout', path: '/logout', icon: '↪' },
   ]
 
   const facultyLinks = [
-    { label: 'Raise Issue', path: `${dashboardPath}/raiseIssue`, icon: '+' },
     { label: 'My Issues', path: `${dashboardPath}/myIssues`, icon: '≡' },
     { label: 'Profile', path: `${dashboardPath}/profile`, icon: '○' },
     { label: 'Logout', path: '/logout', icon: '↪' },
@@ -41,25 +39,19 @@ function Sidebar({ role }) {
   const staffLinks = [
     { label: 'New Issues', path: `${dashboardPath}/`, icon: '+' },
     { label: 'Assigned Issues', path: `${dashboardPath}/assignedIssues`, icon: '≡' },
-    { label: 'Raise Issue', path: `${dashboardPath}/raiseIssue`, icon: '+' },
     { label: 'Profile', path: `${dashboardPath}/profile`, icon: '○' },
     { label: 'Logout', path: '/logout', icon: '↪' },
   ]
 
   const adminLinks = [
     { label: 'Assign Issues', path: `${dashboardPath}/assignIssues`, icon: '↗' },
-    { label: 'Raise Issue', path: `${dashboardPath}/raiseIssue`, icon: '+' },
-    { label: 'All Issues', path: `${dashboardPath}/allIssues`, icon: '≡' },
+    { label: 'Issues', path: `${dashboardPath}/allIssues`, icon: '≡' },
     { label: 'Staff Management', path: `${dashboardPath}/staffManagement`, icon: '♙' },
     { label: 'User Management', path: `${dashboardPath}/userManagement`, icon: '♙' },
     { label: 'Profile', path: `${dashboardPath}/profile`, icon: '○' },
-    { label: 'Add Building', path: `${dashboardPath}/addBuilding`, icon: '+' },
-    { label: 'All Buildings', path: `${dashboardPath}/allBuildings`, icon: '≡' },
-    { label: 'Add Category', path: `${dashboardPath}/addCategory`, icon: '+' },
-    { label: 'All Categories', path: `${dashboardPath}/allCategories`, icon: '≡' },
-    { label: 'Add Device', path: `${dashboardPath}/addDevice`, icon: '+' },
-    { label: 'All Devices', path: `${dashboardPath}/allDevices`, icon: '≡' },
-    { label: 'Add User', path: `${dashboardPath}/addUser`, icon: '+' },
+    { label: 'Buildings', path: `${dashboardPath}/allBuildings`, icon: '≡' },
+    { label: 'Categories', path: `${dashboardPath}/allCategories`, icon: '≡' },
+    { label: 'Devices', path: `${dashboardPath}/allDevices`, icon: '≡' },
     { label: 'Logout', path: '/logout', icon: '↪' },
   ]
 
@@ -68,14 +60,11 @@ function Sidebar({ role }) {
 
   if (role === 'ROLE_STUDENT') {
     navigationLinks = studentLinks
-  }
-  else if (role === 'ROLE_FACULTY') {
+  } else if (role === 'ROLE_FACULTY') {
     navigationLinks = facultyLinks
-  }
-  else if (role === 'ROLE_STAFF') {
+  } else if (role === 'ROLE_STAFF') {
     navigationLinks = staffLinks
-  }
-  else if (role === 'ROLE_ADMIN') {
+  } else if (role === 'ROLE_ADMIN') {
     navigationLinks = adminLinks
   }
 

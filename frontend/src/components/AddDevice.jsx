@@ -4,7 +4,7 @@ import style from './css/add-device.module.css'
 import {apiFetch} from "../api/Client.jsx";
 import {useOutletContext} from "react-router-dom";
 
-function AddDevice() {
+function AddDevice({ onClose }) {
   const { buildings, categories, onCreateDevice } = useOutletContext()
   const accountId = localStorage.getItem("accountId");
 
@@ -56,7 +56,7 @@ function AddDevice() {
       console.error(err.message);
       toast.error('Failed To Create Device');
     } finally {
-
+      if (onClose) onClose();
     }
   };
 

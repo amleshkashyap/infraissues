@@ -6,6 +6,8 @@ import com.infra.infraissues.exceptions.ResourceNotFoundException;
 import com.infra.infraissues.models.*;
 import com.infra.infraissues.repositories.*;
 import com.infra.infraissues.websocket.WebSocketBroadcasterService;
+import jakarta.persistence.EntityGraph;
+import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
 import org.jobrunr.scheduling.JobScheduler;
 import org.springframework.data.domain.Pageable;
@@ -14,9 +16,7 @@ import org.springframework.statemachine.transition.Transition;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
-import java.util.Collection;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 @Service
 public class IssueService {
@@ -30,6 +30,7 @@ public class IssueService {
     private final JobScheduler jobScheduler;
     private final GmailNotificationService gmailNotificationService;
     private final WebSocketBroadcasterService webSocketBroadcasterService;
+    private final EntityManager entityManager;
 
     public IssueService(
             IssueRepository issueRepository,
@@ -41,7 +42,8 @@ public class IssueService {
             StateMachineFactory<IssueStates, IssueEvents> stateMachineFactory,
             JobScheduler jobScheduler,
             GmailNotificationService gmailNotificationService,
-            WebSocketBroadcasterService webSocketBroadcasterService
+            WebSocketBroadcasterService webSocketBroadcasterService,
+            EntityManager entityManager
     ) {
         this.issueRepository = issueRepository;
         this.issueStatusRepository = issueStatusRepository;
@@ -53,6 +55,7 @@ public class IssueService {
         this.jobScheduler = jobScheduler;
         this.gmailNotificationService = gmailNotificationService;
         this.webSocketBroadcasterService = webSocketBroadcasterService;
+        this.entityManager = entityManager;
     }
 
     public Issue getIssueById(Long id, Account account) {
@@ -63,11 +66,24 @@ public class IssueService {
     }
 
     public boolean checkIfIssueInAccount(Long id, Integer accountId) {
-        return (this.issueRepository.checkIfIssueInAccount(id, accountId) >= 0);
+        System.out.println(id + ", " + accountId);
+        return (this.issueRepository.checkIfIssueInAccount(id, accountId) > 0);
     }
 
     public List<Issue> getUserIssues(Long createdBy, Pageable pageable) {
         return this.issueRepository.getUserIssues(createdBy, pageable);
+    }
+
+    public Issue getIssueDetails(Long id) {
+        EntityGraph<Issue> graph = this.entityManager.createEntityGraph(Issue.class);
+        graph.addAttributeNodes("issueStatuses");
+        HashMap<String, Object> hints = new HashMap<>();
+        hints.put("jakarta.persistence.loadgraph", graph);
+        try {
+            return this.entityManager.find(Issue.class, id, hints);
+        } catch(IllegalArgumentException ex) {
+            return null;
+        }
     }
 
     @Transactional
@@ -105,7 +121,7 @@ public class IssueService {
     }
 
     @Transactional
-    public Issue updateIssueStatus(Issue issue, Account account, IssueStates status) {
+    public Issue updateIssueStatus(Issue issue, IssueStates status) {
         // once the issue status moves to CLOSED, reduce the priority count
         if (status.toString().equals("CLOSED")) {
             this.priorityRepository.decreaseCountByDeviceId(issue.getDeviceId());
@@ -118,17 +134,28 @@ public class IssueService {
         return issue;
     }
 
+    @Transactional
     public Issue updateAssignedTo(
             Long id,
             IssueModel issueModel,
-            Account account,
+            Integer accountId,
             CurrentPrincipal currentPrincipal
     ) {
-        Issue issue = this.getIssueById(id, account);
+        IssueStates issueState = IssueStates.valueOf(issueModel.getIssueState().toUpperCase());
+        System.out.println("Account is: " + accountId);
+        if (!this.checkIfIssueInAccount(id, accountId)) {
+            throw new ResourceNotFoundException("Invalid Issue And Account");
+        }
+        Issue issue = this.getIssueDetails(id);
         User user = this.userService.getUserById(issueModel.getAssignedTo()).orElse(null);
         if (Objects.isNull(user)) {
             throw new ResourceNotFoundException("Invalid User Assignment");
         }
+        List<IssueStatus> statuses = issue.getIssueStatuses();
+        if (!this.isValidTransition(IssueStates.valueOf(statuses.get(statuses.size() - 1).getStatus()), issueState)) {
+            throw new IllegalArgumentException("Invalid state to update");
+        }
+        this.updateIssueStatus(issue, issueState);
         issue.setAssignedTo(user);
         issue = this.issueRepository.save(issue);
         String message = "An issue has been assigned to you, kindly check!";

@@ -1,10 +1,12 @@
 package com.infra.infraissues.models;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Data;
 
 import java.io.Serializable;
+import java.util.List;
 
 @Entity
 @Table(name = "issues")
@@ -40,4 +42,8 @@ public class Issue implements Serializable {
 
     @Column
     private String details;
+
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY, mappedBy = "issue")
+    @JsonManagedReference
+    private List<IssueStatus> issueStatuses;
 }

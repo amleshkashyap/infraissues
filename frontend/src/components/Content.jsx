@@ -2,6 +2,7 @@ import style from './css/content.module.css'
 
 function Content({ children, role, userId }) {
   const roleName = role;
+  console.log(roleName);
 
   return (
     <main className={style.content}>

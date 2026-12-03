@@ -108,6 +108,29 @@
   }
 }
 
+.submitButton {
+  min-height: 44px;
+  align-self: center;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #5145cd;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.submitButton:hover {
+  background: #4338b5;
+}
+
+.submitButton:focus-visible {
+  outline: 3px solid rgba(81, 69, 205, 0.25);
+  outline-offset: 3px;
+}
+
 @media (max-width: 480px) {
   .heading {
     flex-direction: column;

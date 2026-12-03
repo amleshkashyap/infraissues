@@ -76,11 +76,11 @@ function Login() {
           break;
 
         case "ROLE_STUDENT":
-          navigate("/simpleDashboard", { replace: true });
+          navigate("/studentDashboard", { replace: true });
           break;
 
         case "ROLE_FACULTY":
-          navigate("/simpleDashboard", { replace: true });
+          navigate("/facultyDashboard", { replace: true });
           break;
 
         default:

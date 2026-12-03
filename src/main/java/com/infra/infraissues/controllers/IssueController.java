@@ -11,6 +11,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Objects;
@@ -29,12 +30,19 @@ public class IssueController {
         this.accountRepository = accountRepository;
     }
 
+    @InitBinder
+    public void initBinder(WebDataBinder binder) {
+        binder.setDisallowedFields("id"); // Replace "id" with your primary key field name
+    }
+
     @ModelAttribute("account")
     public Account getAccount(@PathVariable Integer accountId) {
+        System.out.println("Account ID: " + accountId);
         Account account = this.accountRepository.findById(accountId).orElse(null);
         if (account == null) {
             throw new RuntimeException("Account Not Found");
         }
+        System.out.println("Account ID Afterwards: " + account.getId());
         return account;
     }
 
@@ -71,10 +79,16 @@ public class IssueController {
     @PatchMapping("/{id}")
     public ResponseEntity<Issue> patchIssue(
             @PathVariable Long id,
+            // @PathVariable("accountId") Integer accountId,
             @ModelAttribute("account") Account account,
             @RequestBody IssueModel issueModel,
             @AuthenticationPrincipal CurrentPrincipal currentPrincipal
             ) {
-        return ResponseEntity.ok(this.issueService.updateAssignedTo(id, issueModel, account, currentPrincipal));
+//        Account account = this.accountRepository.findById(accountId).orElse(null);
+//        if (account == null) {
+//            throw new RuntimeException("Account Not Found");
+//        }
+        System.out.println("Account in patch: " + account.getId());
+        return ResponseEntity.ok(this.issueService.updateAssignedTo(id, issueModel, account.getId(), currentPrincipal));
     }
 }

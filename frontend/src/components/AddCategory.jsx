@@ -3,7 +3,7 @@ import { toast } from 'react-toastify'
 import style from './css/add-category.module.css'
 import {useOutletContext} from "react-router-dom";
 
-function AddCategory() {
+function AddCategory({ onClose }) {
   const { onCreateCategory } = useOutletContext()
   const accountId = localStorage.getItem("accountId");
 
@@ -37,7 +37,7 @@ function AddCategory() {
       console.error(err.message);
       toast.error('Failed To Create Category');
     } finally {
-
+      if (onClose) onClose();
     }
   };
 

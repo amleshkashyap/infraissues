@@ -61,7 +61,7 @@ function App() {
             <Route element={<Navigate replace to="/logout" />} path="logout" />
           </Route>
 
-          <Route element={<Dashboard role="ROLE_FACULTY" />} path="/simpleDashboard">
+          <Route element={<Dashboard role="ROLE_FACULTY" />} path="/facultyDashboard">
             <Route element={<RaiseIssue />} path="raiseIssue" />
             <Route element={<MyIssues />} path="myIssues" />
             <Route element={<Profile />} path="profile" />
@@ -69,7 +69,7 @@ function App() {
             <Route element={<MyIssues />} index />
           </Route>
 
-          <Route element={<Dashboard role="ROLE_STUDENT" />} path="/simpleDashboard">
+          <Route element={<Dashboard role="ROLE_STUDENT" />} path="/studentDashboard">
             <Route element={<RaiseIssue />} path="raiseIssue" />
             <Route element={<MyIssues />} path="myIssues" />
             <Route element={<Profile />} path="profile" />

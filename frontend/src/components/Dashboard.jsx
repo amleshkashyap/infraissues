@@ -11,6 +11,7 @@ import { Client } from '@stomp/stompjs';
 function Dashboard({ role }) {
   const userId = localStorage.getItem("userId");
   const accountId = localStorage.getItem("accountId");
+  const userRole = localStorage.getItem("role")
 
   const [page, setPage] = useState(0);
   const [issues, setIssues] = useState([]);
@@ -130,13 +131,15 @@ function Dashboard({ role }) {
     setDevices(result);
   }
 
-  useEffect(() => {
-    fetchStaff();
-  }, [page, accountId]);
+  if (userRole === 'ROLE_ADMIN') {
+    useEffect(() => {
+      fetchStaff();
+    }, [page, accountId]);
 
-  useEffect(() => {
-    fetchUsers();
-  }, [page, accountId]);
+    useEffect(() => {
+      fetchUsers();
+    }, [page, accountId]);
+  }
 
   useEffect(() => {
     fetchBuildings();
@@ -192,7 +195,8 @@ function Dashboard({ role }) {
         // Listen for scheduled broadcasts too.
         client.subscribe('/topic/ping', (frame) => {
           const ping = JSON.parse(frame.body);
-          toast.info(ping.pingId);
+          console.log(ping.pingId);
+          // toast.info(ping.pingId);
 
           client.publish({
             destination: '/app/pong',

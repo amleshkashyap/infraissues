@@ -1,10 +1,16 @@
 import { useOutletContext } from 'react-router-dom'
 import style from './css/user-management.module.css'
+import Modal from "./Modal.jsx";
+import RaiseIssue from "./RaiseIssue.jsx";
+import {useState} from "react";
+import AddUser from "./AddUser.jsx";
 
 function UserManagement() {
   const { users, issues } = useOutletContext()
+    const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
-  function getAssignedCount(userId) {
+
+    function getAssignedCount(userId) {
     return issues.filter(
       (issue) =>
         issue.assignedTo === userId &&
@@ -19,7 +25,24 @@ function UserManagement() {
           <p>View user information.</p>
         </div>
         <span className={style.count}>{users.length} users</span>
+          <button
+              onClick={() => setIsCreateModalOpen(true)}
+              className={style.submitButton}
+              type="submit"
+          >
+              + Create New
+          </button>
       </div>
+
+        <Modal
+            isOpen={isCreateModalOpen}
+            onClose={() => setIsCreateModalOpen(false)}
+            title="Raise New Issue"
+        >
+            <AddUser
+                onClose={() => setIsCreateModalOpen(false)}
+            />
+        </Modal>
 
       <div className={style.staffList}>
         {users.map((user) => (

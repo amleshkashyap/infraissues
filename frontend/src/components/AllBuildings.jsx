@@ -1,9 +1,14 @@
 import { useOutletContext } from 'react-router-dom'
 import style from './css/all-buildings.module.css'
+import Modal from "./Modal.jsx";
+import AddCategory from "./AddCategory.jsx";
+import {useState} from "react";
+import AddBuilding from "./AddBuilding.jsx";
 
 function AllBuildings() {
     const { buildings } = useOutletContext()
     console.log("Reading All Buildings");
+    const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
     function getBuildingName(buildingId) {
         const building = buildings.find((member) => member.id === buildingId)
@@ -18,7 +23,24 @@ function AllBuildings() {
                     <p>Review all the current buildings.</p>
                 </div>
                 <span className={style.count}>{buildings.length} total</span>
+                <button
+                    onClick={() => setIsCreateModalOpen(true)}
+                    className={style.submitButton}
+                    type="submit"
+                >
+                    + Create New
+                </button>
             </div>
+
+            <Modal
+                isOpen={isCreateModalOpen}
+                onClose={() => setIsCreateModalOpen(false)}
+                title="Add New Building"
+            >
+                <AddBuilding
+                    onClose={() => setIsCreateModalOpen(false)}
+                />
+            </Modal>
 
             <div className={style.tableCard}>
                 <div className={style.demoNote}>Buildings</div>

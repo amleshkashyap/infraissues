@@ -9,6 +9,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface IssueRepository extends CrudRepository<Issue, Long> {
@@ -17,11 +18,17 @@ public interface IssueRepository extends CrudRepository<Issue, Long> {
             SELECT
               t.issue_id as id,
               t.device_id as device_id,
+              dev.name as device_name,
+              t.created_by as created_by,
+              us.first_name as first_name,
+              us.last_name as last_name,
               t.heading as heading,
+              t.details as details,
               t.created_on as created_on,
               t.last_updated_on as last_updated_on,
               t.status as status,
-              p.count as count
+              p.count as count,
+              cat.name as category_name
             FROM priorities p
             INNER JOIN
               (WITH RankedIssues AS (
@@ -39,13 +46,18 @@ public interface IssueRepository extends CrudRepository<Issue, Long> {
                   ri.status,
                   ri.created_at as last_updated_on,
                   i.created_at as created_on,
-                  i.heading
+                  i.heading,
+                  i.created_by,
+                  i.details
               FROM issues i
               JOIN RankedIssues ri ON i.id = ri.issue_id
               WHERE ri.rn = 1
               )
             AS t
             ON t.device_id = p.device_id
+            INNER JOIN users us on t.created_by = us.id
+            INNER JOIN devices dev on t.device_id = dev.id
+            INNER JOIN categories cat on dev.category_id = cat.id
             WHERE t.device_id IN (
               SELECT d.id
               FROM devices d

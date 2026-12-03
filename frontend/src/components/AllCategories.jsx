@@ -1,9 +1,13 @@
 import { useOutletContext } from 'react-router-dom'
+import { useState } from 'react';
 import style from './css/all-categories.module.css'
+import Modal from "./Modal.jsx";
+import AddCategory from "./AddCategory.jsx";
 
 function AllCategories() {
     const { categories } = useOutletContext()
     console.log("Reading All Categories");
+    const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
     function getCategoryName(categoryId) {
         const category = categories.find((member) => member.id === categoryId)
@@ -18,7 +22,24 @@ function AllCategories() {
                     <p>Review all the current categories.</p>
                 </div>
                 <span className={style.count}>{categories.length} total</span>
+                <button
+                    onClick={() => setIsCreateModalOpen(true)}
+                    className={style.submitButton}
+                    type="submit"
+                >
+                    + Create New
+                </button>
             </div>
+
+            <Modal
+                isOpen={isCreateModalOpen}
+                onClose={() => setIsCreateModalOpen(false)}
+                title="Add New Category"
+            >
+                <AddCategory
+                    onClose={() => setIsCreateModalOpen(false)}
+                />
+            </Modal>
 
             <div className={style.tableCard}>
                 <div className={style.demoNote}>Categories</div>

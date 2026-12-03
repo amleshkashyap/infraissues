@@ -1,28 +1,58 @@
 import { useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
 import style from './css/assign-issues.module.css'
+import {toast} from "react-toastify";
 
 function AssignIssues() {
   const { issues, staff, onAssignComplaint } = useOutletContext()
+  const accountId = localStorage.getItem("accountId");
   const [selectedStaff, setSelectedStaff] = useState({})
   const unassignedIssues = issues.filter(
-    (issue) =>
-      (issue.status === 'CREATED' && !issue.assignedTo) ||
-      issue.status === 'Reassigned',
-  )
+    (issue) => (issue.status === 'CREATED' && !issue.assignedTo)
+  );
 
   function handleStaffChange(event) {
+    console.log(event.target);
     const { name, value } = event.target
     setSelectedStaff({ ...selectedStaff, [name]: value })
   }
 
-  function handleAssignClick(issueId) {
-    const staffId = selectedStaff[issueId]
+  async function handleAssignIssue(issueId) {
+      try {
+        await assignIssue({
+          assignedTo: selectedStaff[issueId],
+          issueState: "ASSIGNED"
+        }, issueId);
+        toast.success('Successfully Created Issue.')
+        // Reload first page so newly-created employee can be seen.
+      } catch (err) {
+        console.error(err.message);
+        toast.error('Failed To Create Issue');
+      } finally {
+        // do nothing
+      }
+  }
 
-    if (!staffId) {
-      return
+  const assignIssue = async (issue, issueId) => {
+    const token = localStorage.getItem("jwt");
+    const response = await fetch(
+        `/api/v1/accounts/${accountId}/issues/${issueId}`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`,
+          },
+          body: JSON.stringify(issue),
+        }
+    );
+    if (!response.ok) {
+      throw new Error("Failed to create issue.");
     }
+    return response.json();
+  };
 
+  function handleAssignClick(issueId) {
     onAssignComplaint(issueId, staffId)
     setSelectedStaff({ ...selectedStaff, [issueId]: '' })
   }
@@ -49,15 +79,15 @@ function AssignIssues() {
               <div className={style.cardHeader}>
                 <div>
                   <span className={style.complaintId}>{issue.id}</span>
-                  <h3>{issue.subject}</h3>
+                  <h3>{issue.heading}</h3>
                 </div>
                 <span className={style.status}>{issue.status}</span>
               </div>
-              <p className={style.description}>{issue.description}</p>
+              <p className={style.description}>{issue.details}</p>
               <div className={style.details}>
-                <span>Category: {issue.category}</span>
-                <span>Submitted by: {issue.submittedBy}</span>
-                <span>Date: {issue.submittedDate}</span>
+                <span>Category: {issue.categoryName}</span>
+                <span>Submitted by: {issue.firstName} {issue.lastName}</span>
+                <span>Date: {issue.createdOn}</span>
               </div>
               <div className={style.assignActions}>
                 <label className={style.visuallyHidden} htmlFor={`staff-${issue.id}`}>
@@ -74,14 +104,14 @@ function AssignIssues() {
                   </option>
                   {staff.map((st) => (
                     <option key={st.id} value={st.id}>
-                      {st.name} — {st.department}
+                      {st.name}
                     </option>
                   ))}
                 </select>
                 <button
                   className={style.assignButton}
                   disabled={!selectedStaff[issue.id]}
-                  onClick={() => handleAssignClick(issue.id)}
+                  onClick={() => handleAssignIssue(issue.id)}
                   type="button"
                 >
                   Assign

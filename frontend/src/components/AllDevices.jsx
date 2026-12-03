@@ -1,9 +1,15 @@
 import { useOutletContext } from 'react-router-dom'
 import style from './css/all-devices.module.css'
+import Modal from "./Modal.jsx";
+import AddBuilding from "./AddBuilding.jsx";
+import AddDevice from "./AddDevice.jsx";
+import {useState} from "react";
 
 function AllDevices() {
     const { devices } = useOutletContext()
     console.log("Reading All Devices");
+    const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+
 
     function getDeviceName(deviceId) {
         const device = devices.find((member) => member.id === deviceId)
@@ -18,7 +24,24 @@ function AllDevices() {
                     <p>Review all the current devices.</p>
                 </div>
                 <span className={style.count}>{devices.length} total</span>
+                <button
+                    onClick={() => setIsCreateModalOpen(true)}
+                    className={style.submitButton}
+                    type="submit"
+                >
+                    + Create New
+                </button>
             </div>
+
+            <Modal
+                isOpen={isCreateModalOpen}
+                onClose={() => setIsCreateModalOpen(false)}
+                title="Add New Device"
+            >
+                <AddDevice
+                    onClose={() => setIsCreateModalOpen(false)}
+                />
+            </Modal>
 
             <div className={style.tableCard}>
                 <div className={style.demoNote}>Devices</div>

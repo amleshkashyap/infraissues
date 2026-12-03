@@ -1,9 +1,15 @@
 import { useOutletContext } from 'react-router-dom'
 import style from './css/all-issues.module.css'
+import Modal from "./Modal.jsx";
+import AddDevice from "./AddDevice.jsx";
+import {useState} from "react";
+import RaiseIssue from "./RaiseIssue.jsx";
 
 function AllIssues() {
   const { issues, staff } = useOutletContext()
   console.log("Reading All Issues");
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+
 
   function getStaffName(staffId) {
     const st = staff.find((member) => member.id === staffId)
@@ -18,7 +24,24 @@ function AllIssues() {
           <p>Review every complaint and its current assignment and status.</p>
         </div>
         <span className={style.count}>{issues.length} total</span>
+        <button
+            onClick={() => setIsCreateModalOpen(true)}
+            className={style.submitButton}
+            type="submit"
+        >
+          + Create New
+        </button>
       </div>
+
+      <Modal
+          isOpen={isCreateModalOpen}
+          onClose={() => setIsCreateModalOpen(false)}
+          title="Raise New Issue"
+      >
+        <RaiseIssue
+            onClose={() => setIsCreateModalOpen(false)}
+        />
+      </Modal>
 
       <div className={style.tableCard}>
         <div className={style.demoNote}>Sample data for dashboard preview</div>

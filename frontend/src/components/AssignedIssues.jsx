@@ -1,12 +1,18 @@
 import { useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
 import style from './css/assigned-issues.module.css'
+import Modal from "./Modal.jsx";
+import RaiseIssue from "./RaiseIssue.jsx";
 
 function AssignedIssues() {
-  const { complaints, userId, onResolveComplaint } = useOutletContext()
-  const [activeTab, setActiveTab] = useState('Processing')
+  const role = localStorage.getItem("role");
+  const { issues, userId, onResolveIssue } = useOutletContext();
+    const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+
+
+    const [activeTab, setActiveTab] = useState('Processing')
   const staffId = userId || 'STAFF-DEMO'
-  const assignedComplaints = complaints.filter(
+  const assignedComplaints = issues.filter(
     (complaint) =>
       complaint.assignedTo === staffId &&
       complaint.status === activeTab,
@@ -24,7 +30,24 @@ function AssignedIssues() {
           <p>Review accepted complaints and update their resolution status.</p>
         </div>
         <span className={style.count}>{assignedComplaints.length} {activeTab.toLowerCase()}</span>
+          <button
+              onClick={() => setIsCreateModalOpen(true)}
+              className={style.submitButton}
+              type="submit"
+          >
+              + Create New
+          </button>
       </div>
+
+        <Modal
+            isOpen={isCreateModalOpen}
+            onClose={() => setIsCreateModalOpen(false)}
+            title="Raise New Issue"
+        >
+            <RaiseIssue
+                onClose={() => setIsCreateModalOpen(false)}
+            />
+        </Modal>
 
       <div aria-label="Complaint status" className={style.tabs} role="tablist">
         <button
@@ -91,7 +114,7 @@ function AssignedIssues() {
                 <div className={style.actions}>
                   <button
                     className={style.resolveButton}
-                    onClick={() => onResolveComplaint(complaint.id)}
+                    onClick={() => onResolveIssue(complaint.id)}
                     type="button"
                   >
                     Mark as resolved

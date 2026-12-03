@@ -3,7 +3,7 @@ import { toast } from 'react-toastify'
 import style from './css/add-user.module.css'
 import {useOutletContext} from "react-router-dom";
 
-function AddUser() {
+function AddUser({ onClose }) {
   const { onCreateUser } = useOutletContext()
   const accountId = localStorage.getItem("accountId");
 
@@ -72,7 +72,7 @@ function AddUser() {
       console.error(err.message);
       toast.error('Failed To Create User');
     } finally {
-
+      if (onClose) onClose();
     }
   };
 

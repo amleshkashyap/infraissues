@@ -3,7 +3,7 @@ import { toast } from 'react-toastify'
 import style from './css/add-building.module.css'
 import {useOutletContext} from "react-router-dom";
 
-function AddBuilding() {
+function AddBuilding({ onClose }) {
   const { onCreateBuilding } = useOutletContext()
   const accountId = localStorage.getItem("accountId");
 
@@ -43,7 +43,7 @@ function AddBuilding() {
       console.error(err.message);
       toast.error('Failed To Create Building');
     } finally {
-
+      if (onClose) onClose();
     }
   };
 

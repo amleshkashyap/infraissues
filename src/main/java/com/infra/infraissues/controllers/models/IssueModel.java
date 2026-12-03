@@ -20,4 +20,5 @@ public class IssueModel {
     private String details;
 
     private Long assignedTo;
+    private String issueState;
 }
